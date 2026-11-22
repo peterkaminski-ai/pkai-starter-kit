@@ -47,6 +47,8 @@ Two things the app doesn't warn you about:
 
 When you reopen the app, it opens on a blank new session. Your conversations are all still in the sidebar; pick the one you want.
 
+**Your phone sees only the sessions you've used since you reopened.** A session comes back in the sidebar asleep, and an asleep session can't connect to your phone. Clicking on it doesn't wake it; sending it a message does. So after a restart, send a short message (even "hi") to each session you want on your phone. With *Connect new sessions to Remote Control* on, that's usually all it takes; if a session's switch stays off, flip it once the message has gone. If you have a lot of sessions, that's a good moment to archive the ones you're done with.
+
 **If the warning seems wrong.** Now and then the app says something is still working when no session shows "Working". If you've checked and nothing is, it's safe to quit anyway.
 
 ## On your phone
@@ -63,11 +65,11 @@ Your phone reaches your agent through **Remote Control**. The agent still runs o
 
 **What's thinner on the phone than on your computer:**
 
-- **You only see sessions that have Remote Control turned on.** Each session has its own Remote Control switch on your computer, in the panel on the right. There's also a setting to turn it on for every new session (Settings → Claude Code → *Connect new sessions to Remote Control*). Turn it on if you want your phone to always find your agent. It doesn't change sessions that are already open; switch those on one at a time.
+- **You only see sessions that have Remote Control turned on.** Each session has its own Remote Control switch on your computer, in the panel on the right. There's also a setting to turn it on for every new session (Settings → Claude Code → *Connect new sessions to Remote Control*). Turn it on if you want your phone to always find your agent. It doesn't change sessions that are already open; switch those on one at a time. A session has to be awake before its switch will turn on: if the app says *"Send a message to start this session, then turn on Remote Control,"* send it a message first.
 - **Start new sessions in one of your agents' folders, never in a cloud environment.** On your phone, **New session**, then pick your computer, then one of your agents' folders. The same screen also offers **cloud environments**, marked with a small cloud icon and often named **Default**. Those start a session on Anthropic's computers, without your files or your agent, so don't use them. The phone offers only the folders on your computer's Remote Control list (see *Two lists you keep the same, by hand*, below), so put your agents' folders on it.
 - **Housekeeping is a computer job.** Archiving and sorting are done in the Desktop app. Archiving a session there takes it off your phone too.
 <!-- VERIFY(phone): whether the phone app can archive a Remote Control session -->
-- **Quitting the Desktop app, or letting the computer sleep, takes your sessions off the phone** until the app is open again.
+- **Quitting the Desktop app, or letting the computer sleep, takes your sessions off the phone.** After a quit, a session comes back only once you've sent it a message (see *Quitting and restarting the app*, above).
 
 **"Sign in again to verify your device."** Every so often, the phone or another computer asks you to sign in again before it shows a session. That's a safety check (Anthropic asks again once a sign-in is more than about 18 hours old), and you can say yes to it.
 
@@ -107,7 +109,7 @@ Make them match: one environment and one folder for each agent, the same folder 
 
 ## If something looks wrong
 
-- **A session isn't on your phone.** Its Remote Control switch is off, the Desktop app is closed, or the computer is asleep.
+- **A session isn't on your phone.** Its Remote Control switch is off, the Desktop app is closed, or the computer is asleep. Or the app has been restarted and you haven't sent that session a message since; send it one.
 - **Two sessions on your phone look the same.** Rename them on your computer, or with `/rename` on the phone.
 - **The app won't quit and says something is working.** Look for "Working" in the sidebar. If you find one, choose Wait for Claude. If you don't find one, quit anyway.
 - **After a restart, a session is busy that you didn't ask anything of.** It's finishing a reply the restart interrupted. Let it finish.

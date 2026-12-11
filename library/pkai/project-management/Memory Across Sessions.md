@@ -110,4 +110,4 @@ You want both. Memory carries continuity of identity and project state across al
 
 - [Session Logs](Session%20Logs.md) — the per-session counterpart to memory.
 - [Session Rhythm](Session%20Rhythm.md) — when memory is loaded and saved.
-- [Project as Repo](Project%20as%20Repo.md) — where projects live, and which ones carry their own CLAUDE.md.
+- [Project as Repo](Project%20as%20Repo.md) — where projects live, and why none of them carries a `CLAUDE.md`.

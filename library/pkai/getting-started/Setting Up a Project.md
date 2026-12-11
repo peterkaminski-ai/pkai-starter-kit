@@ -37,9 +37,7 @@ Ask your agent:
 
 Your agent creates the folder, sets up git there with its first commit, and makes the `README.md` and status file in the repo. Your HQ keeps a one-line pointer to it in `projects/README.md`, so your agent can always find it again. You keep working in your agent's environment; your agent walks over to `~/repos/garden-plan/` when the work is there. The first time it works there, the app may ask your permission, because the folder is outside your house; that's expected.
 
-### A CLAUDE.md for a repo of its own
-
-A project in its own repo may carry its own `CLAUDE.md`, describing the project's conventions. It's for anyone who opens the repo without your agent — a collaborator, or their agent. Keep it about the project, never about your agent: your agent's persona stays in its agent home. Your agent can draft it for you.
+A repo of its own doesn't get a `CLAUDE.md` either. Put the project's conventions in its `README.md`, where you, your agent and any collaborator will all find them. A second `CLAUDE.md` where your agent works only competes with its charter.
 
 ### Putting it on GitHub
 

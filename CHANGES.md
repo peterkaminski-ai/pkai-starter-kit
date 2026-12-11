@@ -2,6 +2,18 @@
 
 Written for an agent to read when it pulls a new release. Newest first. Each entry says what changed and why, so a house can decide what to take; nothing here installs itself.
 
+## 4.1.0 — 2026-12-11
+
+**4.1 is the current release:** the kit that sets up an agent entirely in the Claude Desktop app, with no terminal, for brand-new people. Released with `pkai-benchmark` 4.1.0. Everything in 4.1.0-rc.1 is in it, plus the changes below. A house built from 3.x doesn't need it; keep your house and use the Desktop app with it.
+
+**No `CLAUDE.md` in a project's own repo either.** Until now the kit said a project with a repo of its own could carry a `CLAUDE.md` for its conventions. It shouldn't: wherever your agent works, a second `CLAUDE.md` competes with its charter and can confuse it. The only `CLAUDE.md` in a house is the agent's charter, in its agent home. A project's conventions go in its `README.md`, where people and agents both find them. If your house already made one, your agent can move what's in it into the README, on your yes.
+
+**Changed**
+
+- *Setting Up a Project*, *Project as Repo*, *Starting a New Project*, *Memory Across Sessions* and the `start-a-project` skill (now 4.1.0): no `CLAUDE.md` in a project's own repo.
+- *Sessions on Desktop and Phone*: after the app restarts, a session reaches your phone only once you've sent it a message. Clicking it in the sidebar isn't enough.
+- **The README, `START-HERE.md` and the kickoff stop calling 4.x a preview.** The kickoff link is `releases/latest/download/pkai-starter-kit.zip` again, so it always holds the current release; the `v4-preview` and `v4.1-preview` links stay up, frozen at their last release candidate.
+
 ## 4.1.0-rc.1 — 2026-11-19
 
 **The first 4.1 preview: sessions on Desktop and on the phone.** Released with `pkai-benchmark` 4.1.0-rc.1. The 4.1 release candidates are known together as **v4.1-preview**. rc.1 hasn't had a test run.

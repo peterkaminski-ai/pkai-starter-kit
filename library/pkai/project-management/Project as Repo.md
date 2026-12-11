@@ -61,7 +61,7 @@ Spin out a new repo when:
 
 - The project will be **shared with collaborators** who shouldn't see the rest of your house.
 - The project will be **made public** at some point — open source, as a website, or otherwise.
-- The project has **its own substantial conventions** (different language, framework, build, etc.) that deserve a dedicated `CLAUDE.md`.
+- The project has **its own substantial conventions** (different language, framework, build, etc.) that are easier to keep in a history of their own.
 - The project has **substantial size or activity** that would clutter the HQ's git history.
 
 The repo lives outside the HQ, and the HQ keeps a one-line pointer to it in `projects/README.md`. Your agent won't create a remote for it, or push to one, without your yes.
@@ -75,9 +75,8 @@ When you've decided a project deserves its own folder (in the HQ, or a repo of i
 - **`README.md`** — what this project is, in human terms: the wish that started it, a three-sentence version, and where things are.
 - **`<slug>.status.md`** — where it stands: current state, next actions, decisions and their reasons. Your agent keeps it current.
 - **The plan** — what you and your agent agreed to do, refined over a few iterations. In the README, or a `PLAN.md` beside it.
-- **`CLAUDE.md`** — only in a project with its own repo: that project's conventions, vocabulary, do's and don'ts, for anyone who opens it without your agent. Keep it to the project, never your agent's persona.
 
-What doesn't live there: memory and session logs. Those stay in your agent home, whatever project they're about.
+What doesn't live there: a `CLAUDE.md`, even in a repo of its own — a project's conventions, vocabulary, do's and don'ts go in its `README.md`, so a second charter never competes with your agent's. Nor memory and session logs. Those stay in your agent home, whatever project they're about.
 
 ## Where the folders go
 

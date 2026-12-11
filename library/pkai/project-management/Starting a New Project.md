@@ -56,7 +56,7 @@ A mortgage-calculator app would graduate to its own repo, because it's a React a
 
 The mechanics: **let your agent do it.** A repo of its own lives outside your HQ and outside anything cloud-synced; `~/repos/<name>` at the top of your home folder is a good place, and this book uses it throughout.
 
-> I want to start `my-new-project` as its own repo at `~/repos/my-new-project`. Initialize git with the kit's .gitignore plus whatever this project's tools need, write the README and status file, add a starter CLAUDE.md for the project's own conventions, make the initial commit, and add a pointer to it in the HQ's `projects/README.md`.
+> I want to start `my-new-project` as its own repo at `~/repos/my-new-project`. Initialize git with the kit's .gitignore plus whatever this project's tools need, write the README (with the project's own conventions) and status file, make the initial commit, and add a pointer to it in the HQ's `projects/README.md`.
 
 Notice what isn't in that request: a remote. Your agent asks before creating any remote (a GitHub repo, say) and before pushing to one. When you do want one, say so, and say whether it should be private or public.
 

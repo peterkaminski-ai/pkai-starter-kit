@@ -30,7 +30,7 @@ Quietly check, and surface only what needs surfacing:
 - **Where's the kit?** After you unzip it, the kit must sit at `<HQ>/pkai-starter-kit/` — the agent's charter and the HQ's README point there by that path. If it unzipped somewhere else, or under another name (`pkai-starter-kit-4.0.0/`, or loose files in the HQ root), move or rename it there.
 - **Is the folder empty?** (Besides this kit, once you've downloaded it.) If there's existing content, ask about it — never assume it's disposable.
 - **An earlier house?** Look for a configured agent already on this computer: a `~/<Name> (agent)/` folder, a `My Agents` or `My Assistants` folder (or a similar name), or `~/.agents`. If you find one, this is a re-run or a second agent, not a first house: ask whether they're resuming an interrupted setup, adding a second agent, or repairing something, and pick up accordingly rather than starting over.
-  - **A house from 3.x or an earlier kit** doesn't need 4.0 and nothing is reinstalled: it keeps its layout, and the person can simply start using the Desktop app with it. Say so, and build nothing over it.
+  - **A house from 3.x or an earlier kit** doesn't need 4.x and nothing is reinstalled: it keeps its layout, and the person can simply start using the Desktop app with it. Say so, and build nothing over it.
   - **A second agent** gets its own sibling folder, `~/<Second> (agent)/`, never a folder inside the first agent's home, and its own environment. It can work in the same HQ.
 
 ## The steps

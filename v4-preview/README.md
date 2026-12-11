@@ -1,5 +1,7 @@
 # PKAI Starter Kit v4 — preview
 
+> **4.1.0 is released, and it's the current release** (December 11, 2026). This page is the record of v4's testing and is no longer updated. To start, see the kit's [README](../README.md) or https://peterkaminski.ai/starter-kit .
+
 This folder is the public working page for **version 4** of the starter kit while it's in testing. It says where v4 stands, what we still want to learn, and what each test run found. It isn't part of the kit itself, and it's left out of the kit's release zips.
 
 **v4 in one line:** you build your agent entirely in the **Code tab of the Claude Desktop app**, with no Terminal, and the agent does the rest of the install for you, including git.

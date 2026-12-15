@@ -22,9 +22,9 @@ One catch: **no dot doesn't always mean nothing is running.** An agent can start
 ## When you have more than one session
 
 - **Name them.** A session's name comes from what you first said in it, which is rarely what you'd call it. Rename your agent's main session so it's easy to find, on your computer and on your phone. You can also pin it to the top.
-- **Archive, don't delete.** When you're done with a session, archive it. Archiving keeps the conversation, and you can bring it back. Deleting can't be undone.
+- **Archive, don't delete.** When you're done with a session, right-click it in the sidebar and choose **Archive**. Archiving keeps the conversation, and you can bring it back. Deleting can't be undone.
 - **One agent, several conversations.** Several sessions can be the same agent, one per subject. Your agent's memory lives in its folder, not in any one session, so a new session still knows you. It works best with one session going at a time. If you open a second while the first is still busy, a kit agent says so and works as a guest, without changing its memory. That's fine, and nothing to fix.
-- **The sidebar's order is a setting,** not a ranking. You can group sessions by folder or by environment, and sort them by date. If they seem to jump around, that's the sort order at work, not something going wrong.
+- **The sidebar's order is a setting,** not a ranking. You can group sessions by folder or by environment, and sort them by date. If an agent's folder sits inside a bigger git repository, the group carries the repository's name, and several agents in one repository share one group. If they seem to jump around, that's the sort order at work, not something going wrong.
 
 ## Quitting and restarting the app
 

@@ -11,6 +11,7 @@ Sessions are short and themed; `/clear` is sleep. A long session accumulates dri
 ## Steps
 
 1. **Look back over the session** for what's open: decisions half-made, questions the person asked that you didn't answer, work started and not finished, anything you said you'd do later. List them in a sentence or two each. If a decision is genuinely the person's, ask it now in one line, or note it as open; don't decide it on the way out.
+   - **List what's out and waiting on someone else:** a message sent, an issue filed, a question asked of another person or house. For each: what, to whom, and the date it went. Keep each one in its project's status file under a "Waiting on others" heading, or in `outbox/waiting-on-others.md` if it belongs to no project. Remove any that got an answer, and say in the log what you added or cleared.
    - **Check what arrived** while you worked: anything in `inbox/`, and any commit in either folder that this session didn't make. Triage it now or note it as open.
    - **Check what the session made stale.** For each thing this session changed (a decision, a status, a finished item), look for other statements about it in the house, this session's own included, and fix any the change made wrong.
    - **Step back.** Would anything from this session change how a different piece of work is done? If so, state it as one rule and save it in step 3 or in the project's status file, checking whether it extends or replaces one already there. If nothing would, say so.

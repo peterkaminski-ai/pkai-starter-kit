@@ -83,4 +83,4 @@ And the default is the same: in a kit house, nothing is pushed anywhere unless y
 
 - [Session Logs](Session%20Logs.md) — what gets committed at the end of each session.
 - [Session Rhythm](Session%20Rhythm.md) — how the commit cadence relates to `/clear`.
-- The [Git guide](https://github.com/peterkaminski-ai/pkai-benchmark/blob/main/bookshelf/git-guide/README.md) in the PKAI benchmark — Git for non-developers, if you want the full mental model.
+- The [Git guide](https://github.com/peterkaminski-ai/pkai-benchmark/blob/main/library/pkai/git-guide/README.md) in the PKAI benchmark — Git for non-developers, if you want the full mental model.

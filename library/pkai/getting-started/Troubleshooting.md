@@ -16,9 +16,13 @@ Check which environment the session is in. Your agent's environment is on its ag
 
 Another session for the same agent is still open. That's fine: the guest works normally and leaves its notes for the main session. If you meant to have just one, tell the other session you're shutting it down, and archive it.
 
-### I can't see a folder in the app's file pane
+### "This file is outside this session's folders"
 
-The file pane only shows your agent's environment folder, its agent home. To look at anything else, including your HQ, use "Show in Finder" (on Windows, open the folder in File Explorer).
+You clicked a link to a file in a folder this session isn't using yet, often your HQ. If it's your HQ or a project of yours, click **Add folder** and the file opens. Your agent can also do it: tell it the link didn't open, and it will ask the app for the folder.
+
+### I can't see a folder in the app's Files pane
+
+The Files pane starts at your agent's own folder. To see a file in your HQ, ask your agent for a link to it, or open the folder in Finder (on Windows, File Explorer).
 
 ### My phone can't find my agent
 

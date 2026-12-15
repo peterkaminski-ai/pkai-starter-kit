@@ -31,7 +31,7 @@ When CLAUDE.md needs to grow beyond a few screens, link out to other files. CLAU
 
 Your preferences ("I prefer terse responses," "always use British English spelling") don't need a file of their own. Tell your agent, and it saves them as memories.
 
-A project with a repo of its own — the exception, not the default (see [Starting a New Project](Starting%20a%20New%20Project.md)) — may carry its own `CLAUDE.md`, scoped to that project: what it is, its folder layout, rules like "always run tests before committing," for anyone who opens it without your agent. Keep it to the project, never your agent's persona. The HQ, and every project folder inside it, never gets one; your agent brings itself along.
+A project never gets a `CLAUDE.md`, not even a project with a repo of its own (see [Starting a New Project](Starting%20a%20New%20Project.md)). Its conventions, like "always run tests before committing," go in its `README.md`, where you, your agent and any collaborator will find them. The only `CLAUDE.md` in your house is your agent's charter; your agent brings itself along.
 
 ## `MEMORY.md` and memory files — the persistent context
 

@@ -2,7 +2,7 @@
 
 Up to 4.0.0-rc.1, setup asked you two questions before it built anything: how much history you're bringing, and whether you'll mostly use a computer or a phone. From rc.3 on it doesn't ask; every house gets the skills for both, because the questions were hard to answer on day one and the skills cost nothing to have. This page still says what each path means for you, since how you'll actually use your agent shapes what's worth reading next.
 
-Earlier versions asked a third question first, *exploring or working?*, and only a *working* house got the skills for running more than one instance of your agent at once. Every house now has a desk and can have guests — start a second session in your agent's environment while one is going, and the second becomes a guest by itself — so every house gets those skills, and the question is gone. The v4 kit doesn't teach running background instances; [Foreground and Background](https://github.com/peterkaminski-ai/pkai-benchmark/blob/main/bookshelf/your-house/Foreground%20and%20Background.md), in the PKAI benchmark, is the fuller statement.
+Earlier versions asked a third question first, *exploring or working?*, and only a *working* house got the skills for running more than one instance of your agent at once. Every house now has a desk and can have guests — start a second session in your agent's environment while one is going, and the second becomes a guest by itself — so every house gets those skills, and the question is gone. The v4 kit doesn't teach running background instances; [Foreground and Background](https://github.com/peterkaminski-ai/pkai-benchmark/blob/main/library/pkai/your-house/Foreground%20and%20Background.md), in the PKAI benchmark, is the fuller statement.
 
 ## How much history?
 

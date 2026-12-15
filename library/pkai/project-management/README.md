@@ -11,7 +11,7 @@ The bet of this stack is that working with agentic AI is mostly project manageme
 People who already have a house running in the Claude Desktop app, and want to know what to *do* with it. If that's still ahead of you, start on the same shelf:
 
 - [Getting started](../getting-started/README.md) — get to a working setup, and [First Day in Desktop](../getting-started/First%20Day%20in%20Desktop.md) for the first hour in the app.
-- [Git guide](https://github.com/peterkaminski-ai/pkai-benchmark/blob/main/bookshelf/git-guide/README.md) — Git for non-developers, if you want to understand what your agent does with it.
+- [Git guide](https://github.com/peterkaminski-ai/pkai-benchmark/blob/main/library/pkai/git-guide/README.md) — Git for non-developers, if you want to understand what your agent does with it.
 
 Once your house is running, come back here.
 
@@ -38,4 +38,4 @@ Pages stand alone, but they were written in this order. If you're starting from 
 
 ## Credits
 
-Written by Pete Kaminski with help from Claude Code, drawing on the Founders Cohort wiki at the [PKAI Founders KB](https://github.com/peterkaminski-ai/pkai-founders-kb).
+Written by Pete Kaminski with help from Claude Code, drawing on the Founders Cohort wiki (the PKAI Founders KB, which is private to the cohort).

@@ -2,6 +2,17 @@
 
 Written for an agent to read when it pulls a new release. Newest first. Each entry says what changed and why, so a house can decide what to take; nothing here installs itself.
 
+## 4.1.1 — 2026-12-15
+
+**Fixes, and links that open.** Released with `pkai-benchmark` 4.1.1. Nothing about setup changes.
+
+- **Links your agent gives you open when you click them** (#43). In the Desktop app, a link opens only if the file is in a folder the session may use, and at first that's the agent home alone, so every link into the HQ was refused. Each persona now tells the agent to ask the app for the folder first, then link, and give the path too. *First Day in Desktop*, *Viewing Your Files*, *Troubleshooting*, `check-my-setup` and `foreground-background` no longer send people to Finder for this. Tested in auto mode; in other modes the app may ask the person to allow it. **An older house that uses the Desktop app will want this one.**
+- **Wrapping up lists what's waiting on other people** (#6, Christopher Allen): `wrap-up-this-session` records each thing that went out, to whom and when, in the project's status file, or in `outbox/waiting-on-others.md` if it has no project. Session start looks there too.
+- **What a tester found in the Desktop app** (#42, band), on one Mac: Archive and Rename are on right-click; the sidebar groups by repository when an agent's folder is inside a bigger one; the Files pane is for looking, not editing; and **Create PR** sends work to GitHub. *First Day in Desktop*, *Viewing Your Files*, *Sessions on Desktop and Phone* and `BUILD.md`.
+- **Broken links:** links to the benchmark's shelf pointed at `bookshelf/`, which became `library/pkai/` there when 4.1.0 was released.
+- *Memory Across Sessions* still said a project's own repo may carry a `CLAUDE.md`. It doesn't; 4.1.0 said this page was fixed, and it wasn't.
+- *Project as Repo* and `BUILD.md` no longer describe where the HQ goes, or how it's reached, the old way.
+
 ## 4.1.0 — 2026-12-11
 
 **4.1 is the current release:** the kit that sets up an agent entirely in the Claude Desktop app, with no terminal, for brand-new people. Released with `pkai-benchmark` 4.1.0. Everything in 4.1.0-rc.1 is in it, plus the changes below. A house built from 3.x doesn't need it; keep your house and use the Desktop app with it.

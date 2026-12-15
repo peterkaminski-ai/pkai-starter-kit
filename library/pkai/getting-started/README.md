@@ -52,4 +52,4 @@ Your agent manages version control for you, so none of this is required. Read it
 
 The kit doesn't teach the terminal, but it's still there for people who love it.
 
-- [Choosing Your Terminal](https://github.com/peterkaminski-ai/pkai-benchmark/blob/main/bookshelf/getting-started/Choosing%20Your%20Terminal.md), in the PKAI benchmark — Which terminal app, and how to make it readable
+- [Choosing Your Terminal](https://github.com/peterkaminski-ai/pkai-benchmark/blob/main/library/pkai/getting-started/Choosing%20Your%20Terminal.md), in the PKAI benchmark — Which terminal app, and how to make it readable

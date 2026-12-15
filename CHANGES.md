@@ -2,6 +2,12 @@
 
 Written for an agent to read when it pulls a new release. Newest first. Each entry says what changed and why, so a house can decide what to take; nothing here installs itself.
 
+## 4.2.1 — 2026-12-15
+
+**One safety sentence that should have been there.** Released with `pkai-benchmark` 4.2.1.
+
+- **When a safety layer blocks you** (#39): since 4.0 an agent may suggest switching to Manual mode to approve one blocked action yourself. The original proposal had a limit that didn't make it in: not when the action followed from something the agent *read*, because that's when the block was probably right, and never as a way around a deny rule or a hook. The persona, `BUILD.md` and the book chapter *When a Safety Layer Blocks You* now say so. With this, the option is settled; 4.0's note that it was held for a ruling no longer applies. **Any house with the Manual mode option should take this.**
+
 ## 4.2.0 — 2026-12-15
 
 **One persona, and a question a new person can answer.** Released with `pkai-benchmark` 4.2.0.

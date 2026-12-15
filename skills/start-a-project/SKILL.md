@@ -8,6 +8,8 @@ license: MPL-2.0
 
 Everything is a project. A project is a folder with a few hats on — a place for the work, a git history if the house keeps one, and a working directory for you — and the whole of project management with an agent is: wish, plan, review, execute, log, iterate. This skill is the first three.
 
+**Something due soon? Help first.** If they arrive with deadlines or a pile of loose ends, give them the useful thing right away (one ordered list, say), then set the project up around it.
+
 ## Steps
 
 1. **Get the wish.** Ask the person for a short, plain-language note about what they want and why. A sloppy paragraph beats no paragraph; don't polish it for them. If they've already said it in conversation, write it down as they said it and confirm. Then check it isn't already here: look for a project, memory or note that already covers the wish, in `projects/`, `memory/MEMORY.md` and the recent session logs (the `find-it-again` skill does this search, if the house has it). If something plausibly covers it, show the person and ask whether to pick that up instead of starting a second one.

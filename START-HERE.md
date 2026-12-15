@@ -2,7 +2,7 @@
 
 These are the short instructions, addressed to **you**, the person. You drive the setup; Claude does the heavy lifting at each step. The whole thing is one conversation in the Claude Desktop app, about half an hour, longer if git has to install.
 
-**4.1 is for brand-new people.** It sets up your first agent entirely in the Claude Desktop app. **If you already have a house built from 3.x (or an earlier kit), you don't need 4.1:** keep your house, and just start using the Desktop app with it.
+**4.2 is for brand-new people.** It sets up your first agent entirely in the Claude Desktop app. **If you already have a house built from 3.x (or an earlier kit), you don't need 4.2:** keep your house, and just start using the Desktop app with it.
 
 (Beyond this document: free and paid PKAI workshops walk through the same setup with a helper — sign up for email updates at https://peterkaminski.ai to hear about them.)
 
@@ -51,7 +51,7 @@ Claude takes it from there, one step at a time, and you say yes, no, or "wait, e
 1. **The waiver.** Claude shows you `WAIVER.md`; your own agreement, in your own words, is the gate to everything else.
 2. **A light health check.** Is the Desktop app up to date; is git on your computer (if not, Claude starts the install and carries on — a window from Apple or Microsoft may ask you to approve it, and on a Mac it can open *behind* the Claude window); and do you have a way to read markdown documents (see the review surfaces in `REQUIREMENTS.md`).
 3. **Names, with a little story.** Your name; then what your *house* is, and what you'd like to call it; then your agent's name — Claude offers possibilities, or you invent one.
-4. **A persona.** Claude introduces the three personas in `personas/` — different temperaments for your agent — and recommends Chief of Staff, with a Companion's warmth. Pick one, blend them, or describe your own.
+4. **What you'd like help with.** One question: what would you like help with first? A project, keeping track of things, something at home, or "I don't know yet" are all fine. Your agent starts out friendly and plain-spoken; after about a week it asks whether you'd like it to sound different, and you can tell it any time.
 5. **The build.** Claude creates the **agent home** — a folder named `<AgentName> (agent)` at the top of your home folder — with the persona, a memory system, session logs, and its skills, all plain text you can read anytime. Your HQ gets its skeleton too. Both folders get private version history, quietly, as soon as git is there.
 6. **Orientation.** Claude introduces your library (in your HQ, at `library/pkai/`), how the two folders make a house, and *First Day in Desktop*, the short page of things worth knowing in your first hour.
 7. **The hand-over.** The setup session is Claude doing the building, not your agent. Claude helps you make your agent's **environment** in the Desktop app, on its agent home and nothing else. On Windows, if git was installed during setup, Claude will ask you to restart the app first. Then you start a **new session** in your agent's environment and type hi in the message box — the app asks once more whether you trust the folder; that's your agent's home, and yes is the answer. Once your agent has answered, come back to the setup session one last time and **archive** it (archive, don't delete).

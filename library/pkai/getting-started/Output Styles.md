@@ -9,8 +9,8 @@ Besides Default, Claude Code ships four built-in styles: Proactive, Concise, Exp
 
 ## Where they meet your agent
 
-- **Proactive pulls against the persona.** It "makes reasonable assumptions about routine decisions rather than stopping to ask." The personas open their principles with "augmentation over autonomy": routine decisions are the ones they hand back to you. Switch to Proactive and your agent is pulled two ways.
-- **Concise mostly agrees** with the personas, which already ask for short answers.
+- **Proactive pulls against the persona.** It "makes reasonable assumptions about routine decisions rather than stopping to ask." The persona opens its principles with "augmentation over autonomy": routine decisions are the ones it hands back to you. Switch to Proactive and your agent is pulled two ways.
+- **Concise mostly agrees** with the persona, which already asks for short answers.
 - **Explanatory and Learning** are aimed at explaining code the agent writes. A house's agent mostly writes prose and memory.
 
 ## The choice sticks, and isn't in the agent's record

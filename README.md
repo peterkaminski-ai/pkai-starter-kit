@@ -6,7 +6,7 @@ A starter kit for building your own personal AI agent — a persistent, file-bas
 
 This kit is a **reference, not a house**. You don't move into it — you (and Claude, doing the heavy lifting) *read* it and build your own house from it: an **agent home** for your agent's persona and memory, and a **headquarters** for your projects and working files. The build takes one guided conversation.
 
-This is **V4.1**: the kit that sets up an agent entirely in the Claude Desktop app, with no terminal, for **brand-new people**. **If you already have a house built from 3.x (or an earlier kit), stay put:** 4.1 is not an upgrade, and there's nothing to install. Keep your house and start using the Desktop app with it.
+This is **V4.2**: the kit that sets up an agent entirely in the Claude Desktop app, with no terminal, for **brand-new people**. **If you already have a house built from 3.x (or an earlier kit), stay put:** 4.2 is not an upgrade, and there's nothing to install. Keep your house and start using the Desktop app with it.
 
 It is the *shaped* version of the **PKAI benchmark** — the fuller statement of what an agent could be — modified to be a better place to start. `LINEAGE.md` says where it came from and where the next version will be; `SHAPING.md` says what was left out and what was added. Everything in it is a standalone unit — a skill is one folder, a chapter is one file, a safety section is one block in a persona — so an improvement is one unit, offered and taken by pull, and never a reinstall. `CONTRIBUTING.md` says how to offer one.
 
@@ -16,7 +16,7 @@ Don't start here — start with the home page, or go straight to **`START-HERE.m
 
 1. Check **`REQUIREMENTS.md`** — what you need before you begin (a Claude Pro, Max or Ultra account, the Claude Desktop app, a couple of basics).
 2. Open the Desktop app's **Code** tab and make an empty **headquarters** folder in its folder picker.
-3. Paste in one kickoff message. Claude downloads this kit, reads it, asks your names and a temperament, and helps you build it — with you driving every step.
+3. Paste in one kickoff message. Claude downloads this kit, reads it, asks your names and what you'd like help with, and helps you build it — with you driving every step.
 
 ## If you're a Claude reading this
 
@@ -30,7 +30,7 @@ You've been asked to help a person set up their own agent. **Read `BUILD.md`** �
 - **`REQUIREMENTS.md`** — what you need: account, computer basics, and the two *surfaces* (a chat surface and a review surface).
 - **`ARCHITECTURE.md`** — the shape of what you're building: agent home, headquarters, the house they make together, and the stairs a house climbs.
 - **`WAIVER.md`** — the participation waiver; agreeing to it is the first step of setup.
-- **`personas/`** — three ready-to-personalize personas, showing the range of what an agent can be like. Pick one, blend, or invent.
+- **`personas/`** — the persona your agent starts from, a chief of staff who's also good company, and two other voices to borrow from later.
 - **`skills/`** — self-contained skills your agent can take on, one folder each, each carrying its own lineage, licence and credits so it can travel alone. `skills/README.md` says which to install for which way of working.
 - **`template/`** — the folder skeletons the build instantiates: `agent-home/` and `hq/`.
 - **`library/pkai/`** — the small shelf of books that comes with your agent (setup moves the library into your HQ, at `<HQ>/library/pkai/`; other bookshelves can sit beside it later):

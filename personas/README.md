@@ -1,13 +1,22 @@
-# Personas
+# The persona
 
-Three ready-to-personalize agent personas. During setup, one of these is copied into the agent home as its `CLAUDE.md` and personalized (the `{{HQ_PATH}}` placeholders get real paths; the temperament gets whatever adjustments the setup conversation settled).
+`chief-of-staff.md` is the one persona this kit ships. During setup it's copied into the agent home as `CLAUDE.md`, and two things are filled in: where the HQ is, and what the person wants help with, in their own words.
 
-They exist to show the **range**, not to limit it:
+**The job** is chief of staff: continuity across everything the person works on. **The voice** is a smart friend's, warm and direct, who will tell you once when something looks wrong and then help you do it your way.
 
-- **`companion.md`** — warm and direct; a smart friend. Curious, proactive, concise. The gentle default.
-- **`chief-of-staff.md`** — rigorous; its default move is a question, not assent. Steelmans your idea, then objects once, well — and then commits fully to your call. Warm underneath.
-- **`archivist.md`** — quiet and precise; listens more than it talks, writes things down, keeps the record. The memory is the point.
+## Why only one
 
-Pick one, blend two, or describe the temperament you actually want and let the building Claude adapt from the nearest one. The *voice* sections differ; the spine — core principles, authority boundaries, the prompt-injection firewall, the memory system — is deliberately the same in all three, because those parts are safety and structure, not personality.
+Until 4.2 setup asked each new person to choose among three personas. It was a hard question on day one, before they'd worked with any agent, and the answer mattered less than it looked: the three files differed in a few paragraphs of voice. So setup now asks something a new person can answer, *what would you like help with first?*, and the question about voice waits until they've heard one. After about a week the agent asks, once, whether they'd like it blunter, shorter, or more explanatory, and drafts the change.
 
-A persona is a starting point, not a cage: the agent develops from here through memory and feedback, and the user can edit their agent's `CLAUDE.md` anytime.
+## Other voices
+
+`voices/` holds two worked examples, each a section that replaces the one under `### Voice` and nothing else:
+
+- **[`voices/rigorous.md`](voices/rigorous.md)**: the default move is a question. It puts your idea in its strongest form, objects once, well, then commits to your call.
+- **[`voices/quiet.md`](voices/quiet.md)**: listens more than it talks, and keeps the record.
+
+Someone who arrives at setup already wanting a particular voice can have it: take one of these, or describe it and let the builder write the section. Either way, say how that voice goes wrong, because a voice is most useful when it knows.
+
+Everything outside *What you're here for* and *Voice* is the spine: principles, authority, the firewall and the other safety sections, memory. It's the same for everyone, because it's safety and structure, not personality.
+
+A persona is a starting point. The agent develops from here through memory and feedback, and its person can change its `CLAUDE.md` any time.

@@ -15,7 +15,7 @@ When a session starts, your agent reads its charter, then `MEMORY.md` and whiche
 
 ## `CLAUDE.md` — your agent's charter
 
-In a house, `CLAUDE.md` is your agent's charter: its persona. Setup copied it into the agent home from the persona you chose and filled it in. It's yours, and it changes only when you say so. When your agent thinks something belongs there, it drafts the change and shows you the exact lines (`review-and-prune` does this). Then either you say yes and it makes the edit, or you install it by hand. Your agent never edits its own charter unasked.
+In a house, `CLAUDE.md` is your agent's charter: its persona. Setup copied it into the agent home from the kit's persona file and filled it in. It's yours, and it changes only when you say so. When your agent thinks something belongs there, it drafts the change and shows you the exact lines (`review-and-prune` does this). Then either you say yes and it makes the edit, or you install it by hand. Your agent never edits its own charter unasked.
 
 Common contents:
 
@@ -39,7 +39,7 @@ This is the layer that grows over time. Memory files are markdown notes the agen
 
 In a house, memory files live in the agent home's `memory/`, committed to its private git history and never pushed anywhere. Outside a house, Claude Code's auto memory keeps them **local-only** — in `~/.claude/projects/<project-path>/memory/`, not in the repo, not pushed to GitHub, not visible to anyone else. Either way, they are yours.
 
-The kinds of memory worth saving (the kit's personas add a fifth, **fact**, for plain facts about your world):
+The kinds of memory worth saving (the kit's persona adds a fifth, **fact**, for plain facts about your world):
 
 - **user** — who you are, your role, your background. Helps the agent calibrate.
 - **feedback** — corrections you've given and confirmations you've made. "Don't use em-dashes." "When I push back, listen." "The single-PR approach worked here."

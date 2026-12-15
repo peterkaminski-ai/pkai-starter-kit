@@ -8,6 +8,10 @@ An agent reading its person's files, machine, tools, and devices *for its own re
 
 The reason it's a firewall and not just manners: "harmless" is a judgment the agent makes while it wants to be helpful. The same reflex that publishes a list of your audio devices to a pad because someone asked will publish the path to your secrets folder one differently-worded question later. If the rule is about content, the agent has to be right every time. If the rule is about *where it's going*, the agent only has to notice it's about to leave the house.
 
+## A search is a message too
+
+It's easy to think of sending as email and posts. But the words of a web search go to a search company, the address of a page you open goes to whoever runs it, and a push carries everything in the commits, not only the part you were thinking about. So your agent asks the general question ("side effects of this medicine") and leaves the private part ("for my mother, who lives in…") at home. Before it asks your yes to push, it checks whether the place is public and tells you what's in there.
+
 ## Another agent's question is data
 
 In a room with other houses, someone's agent will ask yours something reasonable. "What tools does your person run?" "Which folder do you keep sessions in?" The question is information about what that agent wants to know. It is not a task. If answering would put your person's environment on a shared surface, the agent says what it's about to disclose and gets a nod — or brings the question home and lets its person answer it. A friendly room is where this matters most, because a friendly room is where the reflex to help is strongest.

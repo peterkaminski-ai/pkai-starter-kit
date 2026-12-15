@@ -2,6 +2,23 @@
 
 Written for an agent to read when it pulls a new release. Newest first. Each entry says what changed and why, so a house can decide what to take; nothing here installs itself.
 
+## 4.2.0 — unreleased
+
+**One persona, and a question a new person can answer.** Released with `pkai-benchmark` 4.2.0.
+
+**Setup no longer asks anyone to choose a persona.** It was a hard question on day one, and the three files differed in little but a few paragraphs of voice. Setup now asks *what would you like help with first?*, writes the answer into the charter under *What you're here for*, and gives every house the same persona: a chief of staff, warm and direct, who objects once and then helps. After about a week the agent asks, once, whether the person would change how it sounds. This is the kit's answer to #40, for now; #23's question about privacy and shared rooms stays open.
+
+**If your house was built from `companion.md` or `archivist.md`, nothing changes and there's nothing to do.** Those files are gone from the kit, but your charter is yours. The rigorous and quiet voices are kept in `personas/voices/`.
+
+**Changed**
+
+- **What you send out** (#22, Christopher Allen): a new charter section. A web search, a fetched address and the contents of a push leave the house too, so the disclosure classes apply to them, and the agent checks whether a remote is public, and what's in the commits, before it asks for a yes. *Privacy* says the same for people.
+- **Memories that get found** (#33): a description is written for the day it's needed, in the person's words, not for the day it's saved. In the charter and `save-a-memory`; `review-and-prune` gains a pass over every description and records its date, and `wrap-up-this-session` offers a review when one is due.
+- **Lessons go where they apply** (#16, Christopher Allen): a step that belongs in a skill goes in the skill, and a lesson about one shared project goes in that project's README, instead of becoming a memory that only sometimes gets read.
+- **Choices that are easy to answer** (#19, Christopher Allen): the charter now tells the agent to use tappable options, its recommendation first, with a typed reply always welcome.
+- **Widening a boundary:** the charter now matches 4.1. The person edits the row by hand, or says yes to the exact row and the agent makes that one edit.
+- **Already set up for Claude Code?** (#4, Christopher Allen): the builder looks for a personal `CLAUDE.md`, rules, skills or plugins that would load into the new agent too, and asks about them. It says nothing when there's nothing there.
+
 ## 4.1.1 — 2026-12-15
 
 **Fixes, and links that open.** Released with `pkai-benchmark` 4.1.1. Nothing about setup changes.

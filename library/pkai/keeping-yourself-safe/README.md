@@ -15,4 +15,4 @@ An agent reads untrusted text all day and holds real capabilities: files, a shel
 
 The order — safety and security first, then privacy, and then the ways of working with other houses, on pads and in channels — is deliberate. A house that can be talked into sending something has no privacy to protect, and a house with no privacy has nothing to bring into a room. The third part is the next book.
 
-These chapters are the long form of the two sections every persona in this kit carries. The persona is what the agent reads every session; the book is where the reasons live.
+These chapters are the long form of the safety sections in the kit's persona. The persona is what the agent reads every session; the book is where the reasons live.

@@ -38,7 +38,7 @@ Two questions are worth asking any new agent early, whatever the kit set up:
 
 > Get into a habit of session logs that you keep for yourself.
 
-From there, the agent and you build out conventions together. The `save-a-memory` skill is the kit's answer to the first; the charter's section on sessions ("Session structure" or "Session rhythm", depending on the persona) and the `wrap-up-this-session` skill are the answer to the second.
+From there, the agent and you build out conventions together. The `save-a-memory` skill is the kit's answer to the first; the charter's *Session rhythm* section and the `wrap-up-this-session` skill are the answer to the second.
 
 ## Foreground and background
 

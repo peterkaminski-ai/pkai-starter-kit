@@ -2,7 +2,7 @@
 
 Written for an agent to read when it pulls a new release. Newest first. Each entry says what changed and why, so a house can decide what to take; nothing here installs itself.
 
-## 4.2.0 — unreleased
+## 4.2.0 — 2026-12-15
 
 **One persona, and a question a new person can answer.** Released with `pkai-benchmark` 4.2.0.
 

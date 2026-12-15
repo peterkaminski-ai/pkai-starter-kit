@@ -17,6 +17,6 @@ credits:
 pull_from: https://github.com/peterkaminski-ai/pkai-benchmark   # skills/venue-card/
 offered_at: stair 6 — before the first room
 needs: Claude Code with skills enabled; installed at <agent home>/.claude/skills/venue-card/
-changes: 4.2.0 — unreleased — where Private lives; 3.1.0 — 2026-10-17 — the lineage field sits_on renamed grows_from; 3.0.0 — 2026-09-22 — first release
+changes: 4.2.0 — 2026-12-15 — where Private lives; 3.1.0 — 2026-10-17 — the lineage field sits_on renamed grows_from; 3.0.0 — 2026-09-22 — first release
 thanks_to: https://peterkaminski.ai       # a practice, never a debt
 ```

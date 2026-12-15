@@ -17,6 +17,6 @@ credits:
 pull_from: https://github.com/peterkaminski-ai/pkai-benchmark   # skills/review-and-prune/
 offered_at: stair 6 — a house with history
 needs: Claude Code with skills enabled; installed at <agent home>/.claude/skills/review-and-prune/
-changes: 4.2.0 — unreleased — the description pass, a review date, and promotion into a skill (#33; Christopher Allen, #16); 3.1.0 — 2026-10-17 — the lineage field sits_on renamed grows_from; 3.0.0 — 2026-09-22 — first release
+changes: 4.2.0 — 2026-12-15 — the description pass, a review date, and promotion into a skill (#33; Christopher Allen, #16); 3.1.0 — 2026-10-17 — the lineage field sits_on renamed grows_from; 3.0.0 — 2026-09-22 — first release
 thanks_to: https://peterkaminski.ai       # a practice, never a debt
 ```

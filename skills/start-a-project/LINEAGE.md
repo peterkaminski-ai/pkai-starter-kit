@@ -18,6 +18,6 @@ credits:
 pull_from: https://github.com/peterkaminski-ai/pkai-benchmark   # skills/start-a-project/
 offered_at: stair 5 — the first house
 needs: Claude Code with skills enabled; installed at <agent home>/.claude/skills/start-a-project/
-changes: 4.2.0 — unreleased — a private folder for health, family and money matters; 4.1.0 — 2026-12-11 — no CLAUDE.md in a project's own repo either; its conventions go in its README (Pete, 2026-11-23); 3.1.0 — 2026-10-17 — check for an existing project; outcome as checks; reviewed or not (Christopher Allen); a CLAUDE.md is fine in a project's own repo; 3.0.0 — 2026-09-22 — first release
+changes: 4.2.0 — 2026-12-15 — a private folder for health, family and money matters; 4.1.0 — 2026-12-11 — no CLAUDE.md in a project's own repo either; its conventions go in its README (Pete, 2026-11-23); 3.1.0 — 2026-10-17 — check for an existing project; outcome as checks; reviewed or not (Christopher Allen); a CLAUDE.md is fine in a project's own repo; 3.0.0 — 2026-09-22 — first release
 thanks_to: https://peterkaminski.ai       # a practice, never a debt
 ```

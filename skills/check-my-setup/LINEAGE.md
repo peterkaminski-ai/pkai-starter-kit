@@ -17,6 +17,6 @@ credits:
 pull_from: https://github.com/peterkaminski-ai/pkai-benchmark   # skills/check-my-setup/
 offered_at: stair 4 — an agent on your own machine
 needs: Claude Code with skills enabled; installed at <agent home>/.claude/skills/check-my-setup/
-changes: 4.2.0 — unreleased — what version history does and does not do; 4.1.1 — 2026-12-15 — links outside the session's folders: ask for the folder, not Finder (#43); 3.1.0 — 2026-10-17 — the Windows launcher in any shell, PATH, a readability probe that can't misfire, the desk; 3.0.0 — 2026-09-22 — first release
+changes: 4.2.0 — 2026-12-15 — what version history does and does not do; 4.1.1 — 2026-12-15 — links outside the session's folders: ask for the folder, not Finder (#43); 3.1.0 — 2026-10-17 — the Windows launcher in any shell, PATH, a readability probe that can't misfire, the desk; 3.0.0 — 2026-09-22 — first release
 thanks_to: https://peterkaminski.ai       # a practice, never a debt
 ```

@@ -18,6 +18,6 @@ credits:
 pull_from: https://github.com/peterkaminski-ai/pkai-benchmark   # skills/wrap-up-this-session/
 offered_at: stair 5 — the first house
 needs: Claude Code with skills enabled; installed at <agent home>/.claude/skills/wrap-up-this-session/
-changes: 4.2.0 — unreleased — offers a memory review when one is due (#33); 4.1.1 — 2026-12-15 — lists what's waiting on other people (Christopher Allen, #6); 3.1.0 — 2026-10-17 — wider look-back, gauge trigger, status file, point-don't-restate (Christopher Allen); the person's own edits committed separately; 3.0.0 — 2026-09-22 — first release
+changes: 4.2.0 — 2026-12-15 — offers a memory review when one is due (#33); 4.1.1 — 2026-12-15 — lists what's waiting on other people (Christopher Allen, #6); 3.1.0 — 2026-10-17 — wider look-back, gauge trigger, status file, point-don't-restate (Christopher Allen); the person's own edits committed separately; 3.0.0 — 2026-09-22 — first release
 thanks_to: https://peterkaminski.ai       # a practice, never a debt
 ```

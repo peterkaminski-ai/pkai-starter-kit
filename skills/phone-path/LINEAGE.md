@@ -17,6 +17,6 @@ credits:
 pull_from: https://github.com/peterkaminski-ai/pkai-benchmark   # skills/phone-path/
 offered_at: stair 5 — a person whose device is a phone
 needs: Claude Code with skills enabled; installed at <agent home>/.claude/skills/phone-path/
-changes: 4.2.0 — unreleased — the card says New Session, as the rest of the skill does; 3.1.0 — 2026-10-17 — the lineage field sits_on renamed grows_from; 3.0.0 — 2026-09-22 — first release
+changes: 4.2.0 — 2026-12-15 — the card says New Session, as the rest of the skill does; 3.1.0 — 2026-10-17 — the lineage field sits_on renamed grows_from; 3.0.0 — 2026-09-22 — first release
 thanks_to: https://peterkaminski.ai       # a practice, never a debt
 ```

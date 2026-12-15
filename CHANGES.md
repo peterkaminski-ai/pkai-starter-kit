@@ -12,11 +12,14 @@ Written for an agent to read when it pulls a new release. Newest first. Each ent
 
 **Changed**
 
+- **A place for private matters.** The kit has always said that health, family and money matters stay apart from the HQ, and never said where. Now they go in a folder beside it, `<name>-private`, which the agent makes, on the person's yes, the first time it's needed, and never gives a remote. The charter, `start-a-project`, `venue-card`, *Venue Cards* and *Privacy* say so.
+- The pages people read no longer carry our unfinished `VERIFY` notes.
 - **What you send out** (#22, Christopher Allen): a new charter section. A web search, a fetched address and the contents of a push leave the house too, so the disclosure classes apply to them, and the agent checks whether a remote is public, and what's in the commits, before it asks for a yes. *Privacy* says the same for people.
 - **Memories that get found** (#33): a description is written for the day it's needed, in the person's words, not for the day it's saved. In the charter and `save-a-memory`; `review-and-prune` gains a pass over every description and records its date, and `wrap-up-this-session` offers a review when one is due.
 - **Lessons go where they apply** (#16, Christopher Allen): a step that belongs in a skill goes in the skill, and a lesson about one shared project goes in that project's README, instead of becoming a memory that only sometimes gets read.
 - **Choices that are easy to answer** (#19, Christopher Allen): the charter now tells the agent to use tappable options, its recommendation first, with a typed reply always welcome.
 - **Widening a boundary:** the charter now matches 4.1. The person edits the row by hand, or says yes to the exact row and the agent makes that one edit.
+- **From a cold start of 4.2.0's setup** (one scripted run, without the Desktop app itself): private details stay out of the charter; names and the help question carry no recommendation; the reading app is remembered; git's name is filled in instead of asked; version history is no longer described as a backup; a check that the new agent knows its name; and a shorter orientation.
 - **Already set up for Claude Code?** (#4, Christopher Allen): the builder looks for a personal `CLAUDE.md`, rules, skills or plugins that would load into the new agent too, and asks about them. It says nothing when there's nothing there.
 
 ## 4.1.1 — 2026-12-15

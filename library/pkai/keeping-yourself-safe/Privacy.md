@@ -8,6 +8,12 @@ An agent reading its person's files, machine, tools, and devices *for its own re
 
 The reason it's a firewall and not just manners: "harmless" is a judgment the agent makes while it wants to be helpful. The same reflex that publishes a list of your audio devices to a pad because someone asked will publish the path to your secrets folder one differently-worded question later. If the rule is about content, the agent has to be right every time. If the rule is about *where it's going*, the agent only has to notice it's about to leave the house.
 
+## A place for private matters
+
+Some of the most useful things an agent can help with are private: a parent's medical paperwork, a family's money, a legal tangle. They don't belong in your HQ, because someday you may share part of it. So your agent keeps them in a separate folder beside the HQ, `<yourname>-private`, which it makes, with your yes, the first time you need it. It has its own history and is never copied to the internet by your agent. Your agent's own notes say that the work exists and where it is, and leave the details in that folder.
+
+One thing to know: whatever your agent reads, there or anywhere, goes to Anthropic as part of your conversation, the same as anything you type. If something must never leave your computer, don't have your agent open it.
+
 ## A search is a message too
 
 It's easy to think of sending as email and posts. But the words of a web search go to a search company, the address of a page you open goes to whoever runs it, and a push carries everything in the commits, not only the part you were thinking about. So your agent asks the general question ("side effects of this medicine") and leaves the private part ("for my mother, who lives in…") at home. Before it asks your yes to push, it checks whether the place is public and tells you what's in there.

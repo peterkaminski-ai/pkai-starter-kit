@@ -28,6 +28,7 @@ Together they are your **house**: the whole thing you build and live in. The two
     projects/                   ← one folder per thing you work on
     library/pkai/               ← the library, and its one bookshelf so far
     pkai-starter-kit/           ← this kit, kept for reference
+  Documents/<your-name>-private/ ← only once it's needed: health, family and money matters, kept apart and never shared
 ```
 
 On Windows the two folders are `C:\Users\<you>\<AgentName> (agent)\` and `C:\Users\<you>\Documents\<your-name>-hq\`. Three rules hold the layout together:

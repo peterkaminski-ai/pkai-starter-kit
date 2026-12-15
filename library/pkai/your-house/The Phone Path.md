@@ -10,10 +10,8 @@ The agent runs on a computer. On the phone path that computer is one of:
 - **A computer someone else runs for them.** A spare laptop or a small server, run by someone in their network they trust — a family member, a friend, a house that hosts several. One machine can host several people's houses, each with its own agent home and HQ. Somewhere between two and a few dozen is realistic; it depends on the machine.
 
 The phone reaches that computer through **Remote Control**, which is a toggle in the Desktop app. In the Claude app on the phone, the person finds *the computer's name*, then their agent's session, and continues it — or starts a new one there, if the host has arranged for that. The session lives on the computer; the phone is a window into it, and it works from anywhere in the world.
-<!-- VERIFY(cold-start): what the phone app shows for a Remote Control session (the computer's name, the agent's folder or environment name), and whether a new session can be started on the computer from the phone -->
 
 Remote Control only lasts as long as the Desktop app is running. **Quitting the app turns it off**, and the phone loses the session until someone opens the app and turns it back on. The Desktop app has a setting to start every session with Remote Control on; on the phone path, turn it on.
-<!-- VERIFY(cold-start): the name and location of the setting that starts every session with Remote Control on -->
 
 ## Two rules of the shared machine
 

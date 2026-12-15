@@ -54,7 +54,6 @@ When you reopen the app, it opens on a blank new session. Your conversations are
 ## On your phone
 
 Your phone reaches your agent through **Remote Control**. The agent still runs on your computer, and the phone is a window into it. In the Claude app on your phone, tap **Code** to see your sessions. A session from your computer shows a small computer icon, with a green dot while it's online.
-<!-- VERIFY(phone): the Code tab and the computer icon, as the docs describe them -->
 
 **What works on the phone:**
 
@@ -68,7 +67,6 @@ Your phone reaches your agent through **Remote Control**. The agent still runs o
 - **You only see sessions that have Remote Control turned on.** Each session has its own Remote Control switch on your computer, in the panel on the right. There's also a setting to turn it on for every new session (Settings → Claude Code → *Connect new sessions to Remote Control*). Turn it on if you want your phone to always find your agent. It doesn't change sessions that are already open; switch those on one at a time. A session has to be awake before its switch will turn on: if the app says *"Send a message to start this session, then turn on Remote Control,"* send it a message first.
 - **Start new sessions in one of your agents' folders, never in a cloud environment.** On your phone, **New session**, then pick your computer, then one of your agents' folders. The same screen also offers **cloud environments**, marked with a small cloud icon and often named **Default**. Those start a session on Anthropic's computers, without your files or your agent, so don't use them. The phone offers only the folders on your computer's Remote Control list (see *Two lists you keep the same, by hand*, below), so put your agents' folders on it.
 - **Housekeeping is a computer job.** Archiving and sorting are done in the Desktop app. Archiving a session there takes it off your phone too.
-<!-- VERIFY(phone): whether the phone app can archive a Remote Control session -->
 - **Quitting the Desktop app, or letting the computer sleep, takes your sessions off the phone.** After a quit, a session comes back only once you've sent it a message (see *Quitting and restarting the app*, above).
 
 **"Sign in again to verify your device."** Every so often, the phone or another computer asks you to sign in again before it shows a session. That's a safety check (Anthropic asks again once a sign-in is more than about 18 hours old), and you can say yes to it.
@@ -105,7 +103,6 @@ Make them match: one environment and one folder for each agent, the same folder 
 4. On your phone, **New session**, then your computer: each agent now appears by its folder name.
 
 **Privacy, worth knowing:** with Remote Control on, the app sends your computer's name and each listed folder's name, path, git branch and repository address to Anthropic, so the phone can show them. A short, pruned list sends less.
-<!-- VERIFY(phone): the privacy wording, against the setting's own text -->
 
 ## If something looks wrong
 

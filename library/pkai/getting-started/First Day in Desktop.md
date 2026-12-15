@@ -9,7 +9,6 @@ The Desktop app has more than one tab, and the Code tab is small and easy to mis
 ## Your agent's environment
 
 Your agent has one environment in the app, set up on its agent home (the folder named `<AgentName> (agent)` at the top of your home folder). Keep it selected when you start a session. Don't make extra environments for the same agent; one is all it needs.
-<!-- VERIFY(cold-start): the Desktop app's word for an environment, and where you pick it when starting a session -->
 
 ## Folder access
 
@@ -18,7 +17,6 @@ Your agent works in two folders: its agent home and your HQ. Its environment hol
 When your agent links you to a file, clicking the link opens it beside the conversation. That works only for folders the session is allowed to use, so your agent asks the app for your HQ before it links into it. If you ever see **"This file is outside this session's folders"**, click **Add folder** if it's your HQ or a project of yours, or ask your agent to fix the link. Adding a folder lets your agent use it for that session and changes nothing in it.
 
 To browse for yourself, click the folder icon at the top right to open the **Files** pane. It starts at your agent's folder and it's for looking, not editing. Right-click a file there for **Show in Finder**.
-<!-- VERIFY(cold-start): the Windows wording of "Show in Finder", and where the folder icon is on Windows -->
 
 ## One live session per agent
 
@@ -26,7 +24,6 @@ Your agent works best with one session going at a time.
 
 - If you see no sessions, click **+ New**.
 - If you see one, use it; type `/clear` in it to start fresh.
-<!-- VERIFY(cold-start): that slash commands the kit names (`/clear`, `/context`, `/plan`) work when typed in the Code tab -->
 - If you see two, tell one of them you're shutting it down, and archive it.
 
 If you do open a second session while the first is still going, it notices and becomes a guest by itself: it tells you so in one sentence and works without changing your agent's memory or charter. That's fine, and nothing to fix.
@@ -36,12 +33,10 @@ Archive sessions you're done with; don't delete them. Right-click a session in t
 ## Remote Control
 
 Remote Control lets you continue a session from the Claude app on your phone. It's a toggle in the Desktop app, and quitting the app turns it off. There's a setting to start every session with Remote Control on, if you want your phone to always find your agent.
-<!-- VERIFY(cold-start): where the Remote Control toggle is, and the name of the setting that turns it on for every session -->
 
 ## Keep Computer Awake
 
 The app can keep your computer awake while your agent works, which is useful for long jobs and for reaching your agent from your phone. Turn it off before you unplug and travel, so your laptop can sleep in your bag.
-<!-- VERIFY(cold-start): the exact label and location of the Keep Computer Awake control -->
 
 ## Permission prompts
 
@@ -50,7 +45,6 @@ Your agent asks before it does certain things. Read each prompt before you click
 ## Notifications
 
 The app can send you notifications. Turn them on; if they annoy you, turn them off again. Either is fine.
-<!-- VERIFY(cold-start): where notifications are turned on and off -->
 
 ## Sessions
 
@@ -59,7 +53,6 @@ You can rename a session and pin it, so your agent's main session is easy to fin
 ## Log retention
 
 The app keeps session history for 30 days by default. That's a setting, if you want it kept longer or shorter. Your agent's own record (its memory and session logs) lives in its agent home and isn't affected.
-<!-- VERIFY(cold-start): that the Desktop app keeps session history for 30 days by default, and where that setting is -->
 
 ## The Changes panel and Create PR
 

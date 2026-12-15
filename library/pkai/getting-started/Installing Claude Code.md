@@ -7,7 +7,6 @@ Claude Code is the part of Claude that works with the files on your computer. Th
 In a browser, go to [claude.ai/download](https://claude.ai/download) and download the app for your computer (Mac or Windows). Install it the way you'd install any app: on a Mac, drag it into Applications; on Windows, run the installer.
 
 If the app is already installed, update it to the latest version before you go on. The kit expects a current app.
-<!-- VERIFY(cold-start): where the app shows its version, and how to check for an update on Mac and Windows -->
 
 ## Step 2: Sign in
 

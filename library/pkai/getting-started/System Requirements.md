@@ -8,7 +8,6 @@ Here's what you need before starting the setup process.
 
 > [!tip]
 > Claude Code runs on Linux too, but the Desktop app this kit uses is for Mac and Windows.
-<!-- VERIFY(cold-start): whether the Claude Desktop app's Code tab is available on Linux -->
 
 ## Accounts You'll Create
 

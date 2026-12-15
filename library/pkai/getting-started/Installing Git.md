@@ -1,6 +1,6 @@
 # Installing Git
 
-Git is the version-control system that keeps a history of every change in your house, so nothing is ever lost. Every house uses it, and **your agent installs it for you.** You don't need to do anything except answer one dialog on a Mac, and wait.
+Git is the version-control system that keeps a history of every change in your house, so you can always go back to an earlier version. Every house uses it, and **your agent installs it for you.** You don't need to do anything except answer one dialog on a Mac, and wait.
 
 ## What happens during setup
 
@@ -11,7 +11,6 @@ So if setup tells you git is installing, that's fine. Keep going. Nothing is blo
 ## On a Mac
 
 On a Mac, git comes with Apple's **Command Line Tools**. When your agent starts the install, a dialog from Apple appears asking whether to install the command line developer tools.
-<!-- VERIFY(cold-start): whether a Code-tab session can start `xcode-select --install` and make Apple's dialog appear -->
 
 > [!warning]
 > This dialog often appears **behind** other windows and is easy to miss. If nothing seems to happen, look behind your open windows or on your other displays.
@@ -26,7 +25,6 @@ If your Mac already has the tools, your agent sees that and nothing appears at a
 ## On Windows
 
 On Windows, your agent installs **Git for Windows** using Windows' own installer tool. You may see an installer window or a prompt asking for permission to make changes; say yes. A freshly installed git usually isn't visible to the session that started the install until the app restarts. That's expected: your agent's next session sees it and finishes the setup. (If the Code tab asked you to install Git for Windows before your first session, you've already done this part.)
-<!-- VERIFY(cold-start): whether winget is present on a fresh Windows 11, and what the person sees while `winget install --id Git.Git -e --accept-source-agreements --accept-package-agreements` runs -->
 
 Git for Windows also brings along a program called Git Bash. You won't use it yourself, but your house's hooks (small checks your agent runs automatically) use it behind the scenes, so leave it installed.
 

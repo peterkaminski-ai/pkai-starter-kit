@@ -14,7 +14,6 @@ In order of how aggressive Claude Code is allowed to be:
 ## How to switch
 
 Choose a mode in the Desktop app's mode picker, or press **Shift+Tab** to cycle through them. Switching a few times to see them is safe.
-<!-- VERIFY(cold-start): where the mode picker sits in the Code tab, and what each mode is labelled there -->
 
 You can also enter plan mode with `/plan`.
 
@@ -51,7 +50,6 @@ When Claude Code asks permission, you typically have two kinds of yes:
 
 - **Yes, once.** Ask me again next time.
 - **Yes, always** — within a scope, such as "always read from this folder".
-<!-- VERIFY(cold-start): the exact labels on a permission prompt in the Code tab -->
 
 For routine edits inside your house's folders, **yes, always, for edits in this folder** is usually right. You burn through fewer prompts, and the folder scope keeps it tight.
 

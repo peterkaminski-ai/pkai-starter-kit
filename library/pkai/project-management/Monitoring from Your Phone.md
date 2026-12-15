@@ -1,7 +1,6 @@
 # Monitoring from Your Phone
 
 Claude Code has a built-in feature that lets you check on a running session — and message it — from your phone. It's called **Remote Control**, and you turn it on in the Claude Desktop app: for one session, or with a setting that starts every session with it on.
-<!-- VERIFY(cold-start): the name and place of the Remote Control toggle, and of the setting that turns it on for every session -->
 
 This is what makes "walk away while Claude works on it" a real pattern instead of a wish.
 

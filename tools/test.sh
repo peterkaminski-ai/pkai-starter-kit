@@ -15,10 +15,10 @@ na() { sh "$kit/setup/new-agent" "$@" 2>&1; }
 base() { printf 'person: Dana\nhq: %s\nagents_dir: %s\n' "$HQ" "$AG"; }
 
 # --- the first agent
-{ base; printf 'kind: chief\nname: Wren\nwhat_for: A cookbook & "four" notebooks, \\1 $HOME {{NAME}} & more.\n'; } > "$W/chief"
+{ base; printf 'kind: chief\nname: Wren\nfirst: A cookbook & "four" notebooks, \\1 $HOME {{NAME}} & more.\n'; } > "$W/chief"
 has "show makes nothing" "Wren, a chief" "$(na --show "$W/chief")"; ok "show made nothing" no "$([ -e "$AG/Wren" ] && echo yes || echo no)"
 has "chief is made" "made: " "$(na "$W/chief")"; C="$AG/Wren"
-has "what_for is kept exactly" 'A cookbook & "four" notebooks, \1 $HOME {{NAME}} & more.' "$(cat "$C/CLAUDE.md")"
+has "the first wish is on the open list, exactly" 'A cookbook & "four" notebooks, \1 $HOME {{NAME}} & more.' "$(cat "$C/open.md")"; hasnt "and not in the charter" "notebooks" "$(cat "$C/CLAUDE.md")"
 hasnt "the template comment is gone" "<!-- kind:" "$(cat "$C/CLAUDE.md")"
 ok "never overwrites" 2 "$(q sh "$kit/setup/new-agent" "$W/chief")"
 has "on the house page" "| Wren | chief |" "$(cat "$HQ/house.md")"
@@ -66,7 +66,7 @@ has "a Japanese agent is made" "work in **日本語**" "$(cat "$AG/さくら/CLA
 has "no language given means English" "work in **English**" "$(cat "$C/CLAUDE.md")"
 has "fencing works in any script" "さくら" "$(sh "$kit/setup/fence" "$C" "$AG/さくら" && grep さくら "$C/.claude/settings.json")"
 # --- the open list
-export PKAI_TODAY=2027-01-10; op() { sh "$C/scripts/open" "$@" 2>&1; }
+mv "$C/open.md" "$W/first-open.md"; export PKAI_TODAY=2027-01-10; op() { sh "$C/scripts/open" "$@" 2>&1; }
 op add todo 2027-01-09 "call the plumber" >/dev/null; op add question 2027-01-08 "which oven?" >/dev/null; op add continue 2027-01-10 "index" >/dev/null; op add todo 2027-01-10 "fourth" >/dev/null; op add todo 2027-03-01 "later" >/dev/null
 D=$(op due); has "oldest first" "O-002" "$(printf '%s\n' "$D" | head -n 1)"; ok "three at most" 3 "$(printf '%s\n' "$D" | grep -c .)"
 op asked O-002 >/dev/null; D=$(op due); hasnt "asked once a day" "O-002" "$D"; ok "asked counts toward three" 2 "$(printf '%s\n' "$D" | grep -c .)"

@@ -33,12 +33,12 @@ One question per message, over more than one sitting if that suits them. Don't a
 **For an expert,** also:
 
 - What's the subject, in a few words?
-- What would they like help with first?
+- What is it for, in general? (Their first task isn't this. Put that on the new agent's open list once it's made.)
 - **What should it never do?** This is the most useful question here. Offer two or three examples that fit the subject.
 - **Who may see it?** Shared with you and the others, or private?
 - What do they already have that it could start from: papers, notes, an old chat history?
 
-**If it's private, stop after the name, the subject in a word or two, and "private".** The rest is not yours to hear. Tell them: "I'll build it with nothing in it, and it will ask you the rest itself, where I can't see." Use a general `what_for` ("Ask them, in your first conversation, what they'd like help with"). Keep the subject itself out of your memory, your logs and the house page unless they say otherwise.
+**If it's private, stop after the name, the subject in a word or two, and "private".** The rest is not yours to hear. Tell them: "I'll build it with nothing in it, and it will ask you the rest itself, where I can't see." Use a general `what_for` ("They'll tell you in your first conversation; when they have, write it here on their yes"). Keep the subject itself out of your memory, your logs and the house page unless they say otherwise.
 
 ## 3. Show the limits, and get a yes
 

@@ -10,6 +10,7 @@ Written for an agent to read when it pulls a new release. Newest first. Each ent
 - **`add-an-agent`** first looks for something smaller than an agent, then makes one, shows its limits before building, and tests them after. It can retire one too.
 - **`keep-a-shelf`**: a small, sourced, dated library on one subject, for any agent.
 - **One way in.** A guest's handoff, a reader's note and an expert's note all wait for the session that holds the desk, and are filed the same way. A note is a report, not an order.
+- **What you'd like help with first goes on the open list, not in the charter.** Since 4.2 setup wrote it into the charter, where it would still be read every session long after it was done. If your charter has a *What you're here for* section from 4.2, your agent can move it on your yes.
 - **The open list** (`open.md`, `scripts/open`): questions, to-dos and unfinished work, each with a date to come back, at most three raised a day (#46). Wrapping up now says where each piece of work landed (#13, in part).
 - **`rulings.md`** keeps when a boundary was widened and in what words, so the charter stays short.
 - **A high-volume chief of staff** (`setup/grow`), for a house with many sessions open: no session takes the desk unless asked, work has codenames and a queue, and git refuses commits to shared files without the desk. It can be undone.

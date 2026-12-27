@@ -11,7 +11,8 @@
 #   person: Dana
 #   hq: /Users/dana/Documents/dana-hq
 #   chief: /Users/dana/Agents/Wren       reader and expert: the first agent's home
-#   what_for: two or three sentences     chief and expert
+#   first: what they'd like help with first    chief; goes on its open list, not in its charter
+#   what_for: two or three sentences     expert; what it's for, in general
 #   subject: growing vegetables          expert
 #   rule: one rule of the subject        expert; repeat the line for each rule
 #   private: yes                         expert; its own folders, hidden from the others
@@ -33,7 +34,7 @@ path() { p=$1; case $p in "~"/*) p="$HOME/${p#"~"/}" ;; esac
   if [ -n "$win" ]; then cygpath -m "$p"; else printf '%s' "$p"; fi; }
 
 KIND=$(get kind); NAME=$(get name); PERSON=$(get person); HQ=$(path "$(get hq)"); CHIEF_HOME=$(get chief)
-WHAT_FOR=$(get what_for); SUBJECT=$(get subject); PRIVATE=$(get private); LANGUAGE=$(get language)
+WHAT_FOR=$(get what_for); SUBJECT=$(get subject); PRIVATE=$(get private); FIRST=$(get first); LANGUAGE=$(get language)
 RULES=$(tr -d '\r' < "$A" | sed -n 's/^rule:[ 	]*/- /p')
 dir=$(get agents_dir); dir=$(path "${dir:-$HOME/Agents}")
 case $KIND in chief|reader|expert) ;; *) die "kind must be chief, reader or expert" ;; esac
@@ -48,7 +49,6 @@ case $PRIVATE in yes|no|'') ;; *) die "private: yes or no" ;; esac
 HOME_DIR="$dir/$NAME"; CHIEF=""
 [ -e "$HOME_DIR" ] && die "something is already at $HOME_DIR; nothing was changed"
 if [ "$KIND" = chief ]; then
-  [ -n "$WHAT_FOR" ] || WHAT_FOR="They haven't settled on one thing yet; help them find a good first project."
   CHIEF=$NAME
 else
   [ -n "$CHIEF_HOME" ] || die "chief: the first agent's home folder"
@@ -173,6 +173,10 @@ if [ "$KIND" != reader ]; then
   m agent_name fact "Who I am: $NAME" "I am **$NAME**. $PERSON chose the name." "Who I am" "$NAME"
   m user_name user "Who I work for" "**$PERSON**." "$PERSON" "who I work for"
   m origin project "When I was built, from what, and where everything is" "Built $day from the PKAI starter kit $v ($KIND). My home is \`$HOME_DIR\`; the headquarters is \`$HQ\`.${OWN:+ My own headquarters is \`$OWN\`.}" "Origin" "built $day from kit $v"
+fi
+
+if [ "$KIND" = chief ]; then
+  sh "$tmp/scripts/open" add todo "$day" "${FIRST:-Help $PERSON find a good first project; nothing in particular came to mind at setup}" >/dev/null || die "couldn't start the open list"
 fi
 
 # Everything is ready; now put it in place.

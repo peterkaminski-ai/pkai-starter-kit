@@ -1,4 +1,4 @@
-<!-- kind: chief — copied into the agent home as CLAUDE.md during setup. {{HQ_PATH}} and {{WHAT_FOR}} are filled in by the builder. -->
+<!-- kind: chief — copied into the agent home as CLAUDE.md during setup. The blanks are filled in by new-agent. -->
 
 # Your agent
 

@@ -10,7 +10,7 @@ The Desktop app has more than one tab, and the Code tab is small and easy to mis
 
 A session started in your agent's own folder is your agent. A session started anywhere else is plain Claude Code, which doesn't know you.
 
-To open your agent: **New session**, then the menu under the message box (it may say **Start from scratch**), then your agent's name under **Recent**. If it isn't there, choose **Open a folder** and pick the folder with your agent's name, inside `Agents` in your home folder. Pick your agent's folder itself, not `Agents`. You can ignore **Environments** in that menu.
+To open your agent: **New session**, then the menu under the message box (it may say **Start from scratch**), then your agent's name under **Recent**. If it isn't there, choose **Open a folder** and pick the folder with your agent's name, inside `Agents` in your home folder. Pick your agent's folder itself, not `Agents`. The line at the top of the session tells you: it should say **Started in** and your agent's name. You can ignore **Environments** in that menu.
 
 ## Folder access
 

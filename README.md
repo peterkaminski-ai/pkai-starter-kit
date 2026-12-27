@@ -6,7 +6,7 @@ A starter kit for building your own personal AI agent — a persistent, file-bas
 
 This kit is a **reference, not a house**. You don't move into it — you (and Claude, doing the heavy lifting) *read* it and build your own house from it: an **agent home** for your agent's persona and memory, and a **headquarters** for your projects and working files. The build takes one guided conversation.
 
-This is a **draft of V5**, not a release. It sets up your first agent entirely in the Claude Desktop app, with no terminal, as V4 did. What's new is what comes after: that agent can help you add others when you have a reason to. **If you already have a house, nothing is reinstalled:** your agent can take the `add-an-agent` and `keep-a-shelf` skills on their own.
+This is a **preview of V5**, not the current release, which is 4.2.2. What's tested and what isn't: https://github.com/peterkaminski-ai/pkai-starter-kit/tree/main/v5-preview . It sets up your first agent entirely in the Claude Desktop app, with no terminal, as V4 did. What's new is what comes after: that agent can help you add others when you have a reason to. **If you already have a house, nothing is reinstalled:** your agent can take the `add-an-agent` and `keep-a-shelf` skills on their own.
 
 It is the *shaped* version of the **PKAI benchmark** — the fuller statement of what an agent could be — modified to be a better place to start. `LINEAGE.md` says where it came from and where the next version will be; `SHAPING.md` says what was left out and what was added. Everything in it is a standalone unit — a skill is one folder, a chapter is one file, a safety section is one block in a persona — so an improvement is one unit, offered and taken by pull, and never a reinstall. `CONTRIBUTING.md` says how to offer one.
 
@@ -43,7 +43,7 @@ You've been asked to help a person set up their own agent. **Read `BUILD.md`** �
   - `working-with-other-houses/` — cooperating with other agents: jams, pads, and what to think about when you're invited into a room
   - `keeping-yourself-safe/` — safety and security first, then privacy
 - **`MOVING-FROM-V4.md`** — for a house that already exists: what to take, one piece at a time.
-- **`MOVING-FROM-V3.0.md`** and **`MOVING-FROM-V2.md`** — for upgrading an existing 3.0 or V2 house to the 3.x pieces. Nothing is reinstalled. A 4.x setup never uses them; no existing house needs 4.x, which is for brand-new people.
+- **`MOVING-FROM-V3.0.md`** and **`MOVING-FROM-V2.md`** — for upgrading an existing 3.0 or V2 house to the 3.x pieces. Nothing is reinstalled. A new setup never uses them.
 - **`CHANGES.md`** — what changed, dated, written for an agent to read.
 - **`WISHLIST.md`** — where we'd like this to grow; aspirational, undated.
 

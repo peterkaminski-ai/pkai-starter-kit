@@ -26,5 +26,5 @@
   pkai-starter-kit/  — the starter kit, kept for reference
 ```
 
-Add a directory when it has a real job. Empty folders are promises you haven't kept yet. It's their home, not yours — they can reshape any of it.
+Add a directory when it has a real job. It's their home, not yours: they can reshape any of it.
 

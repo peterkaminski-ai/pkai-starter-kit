@@ -42,6 +42,6 @@ The benchmark is at the `pull_from` address in `LINEAGE.md`. Same layout as the 
 
 Lessons arrive in the benchmark first. A house that finds something better reports it back; if it's good, the benchmark takes it; the kit takes it from the benchmark at the next shaping. The kit never leads the benchmark, and the benchmark never pushes into a house.
 
-## In 5.0 (draft)
+## In 5.0 (preview)
 
-This draft was built in the kit first, and nothing in it is in the benchmark yet. That's backwards from the rule above. Before a release, the shared sections, the kinds and the new skills go into the benchmark, and the kit is shaped from there.
+This preview was built in the kit first, and nothing in it is in the benchmark yet. That's backwards from the rule above. Before a release, the shared sections, the kinds and the new skills go into the benchmark, and the kit is shaped from there.

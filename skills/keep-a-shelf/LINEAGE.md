@@ -4,8 +4,8 @@ This skill travels alone, so it carries its own lineage, credits and licence. If
 
 ```yaml
 name: keep-a-shelf
-version: 5.0.0-draft.1
-grows_from: pkai-starter-kit 5.0.0-draft.1
+version: 5.0.0-rc.1
+grows_from: pkai-starter-kit 5.0.0-rc.1
 lineage:
   - pkai-starter-kit v4.2.1 · 2026-12-15 · Peter Kaminski, with Freya (his agent) · read
   - pkai-starter-kit v3.0.0 · 2026-09-22 · Peter Kaminski, with Saga (his agent) · read
@@ -16,6 +16,6 @@ credits:
 pull_from: https://github.com/peterkaminski-ai/pkai-benchmark   # skills/keep-a-shelf/
 offered_at: stair 6 — real work
 needs: nothing but a folder
-changes: 5.0.0-draft.1 — 2026-12-27 — first draft
+changes: 5.0.0-rc.1 — 2026-12-27 — first draft
 thanks_to: https://peterkaminski.ai       # a practice, never a debt
 ```

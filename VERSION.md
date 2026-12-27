@@ -1,3 +1,3 @@
 # Version
 
-v5.0.0-draft.1
+v5.0.0-rc.1

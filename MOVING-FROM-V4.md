@@ -30,4 +30,17 @@ Your charter is yours. Each of these is a separate yes, with the exact lines sho
 
 Now `add-an-agent` works as it does in a new house. It makes `house.md`, the page of who lives here, if you don't have one. New agents go in `~/Agents/<Name>/`; put `agents_dir:` in the answers file if you'd rather keep them beside the one you have.
 
+## 5. Check it: say hi
+
 Start a new session before you rely on any of this. Scripts, settings and the charter are read when a session starts.
+
+Then type *hi*, and nothing else. Your agent should greet you with one next step, drawn from your last session or the open list. **If it asks what you'd like to work on instead, it skipped its start steps.** One moved house saw that every time, and this fixed it there. In `scripts/desk`, find the line `say_context SessionStart "$text"` and put these two lines just above it:
+
+```sh
+    case $(json_str source) in startup|clear) text="Start: before your first reply, even if the message is only 'hi', do the 'At start' steps in CLAUDE.md. Read memory/agent_name.md, memory/MEMORY.md, the newest log in sessions/, and outbox/waiting-on-others.md if it exists. If the message is only a greeting, greet them and offer one next step from what you read, in two sentences; don't ask what they want to work on. If it asks for something, do the reading, then answer that.${text:+
+$text}" ;; esac
+```
+
+It costs about ten seconds before a small first question is answered, so leave it out if your agent already says hello properly. If you replace `scripts/desk` later, put the lines back.
+
+We couldn't make this happen in a test house, so if yours does it, please tell us which model you use and whether you've changed the *At start* part of your charter.

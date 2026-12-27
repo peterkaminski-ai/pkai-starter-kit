@@ -1,2 +1,3 @@
-# Kept out of release zips (git archive): v4 test notes are about the kit, not part of it.
+# Kept out of release zips (git archive): test notes are about the kit, not part of it.
 v4-preview/ export-ignore
+v5-preview/ export-ignore

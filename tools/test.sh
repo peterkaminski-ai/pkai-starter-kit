@@ -83,6 +83,13 @@ has "the second is a guest" GUEST "$(h start s2)"; has "a guest can't write memo
 mv "$P/notes/old.md" "$P/notes/filed/"; hasnt "a filed note isn't waiting" "old.md" "$(h start s1)"
 ok "holds, for the holder" 0 "$(CLAUDE_CODE_SESSION_ID=s1 q sh "$C/scripts/desk" holds)"; ok "holds, for the guest" 1 "$(CLAUDE_CODE_SESSION_ID=s2 q sh "$C/scripts/desk" holds)"
 h end s1; h end s2
+# --- what the documents promise
+cp -R "$C" "$W/hi"; awk '/^```sh/ { on = 1; next } /^```/ { on = 0 } on' "$kit/MOVING-FROM-V4.md" > "$W/hi.fix"
+awk -v f="$W/hi.fix" '/^    say_context SessionStart "\$text"$/ { while ((getline l < f) > 0) print l } { print }' "$C/scripts/desk" > "$W/hi/scripts/desk"; rm -rf "$W/hi/.desk"
+hi() { printf '{"session_id":"h1","source":"%s"}' "$1" | sh "$W/hi/scripts/desk" start; }
+has "the moving guide's hi fix works in a new session" "don't ask what they want to work on" "$(hi startup)"; has "and after /clear" "Start: before" "$(hi clear)"; hasnt "and not on resume" "Start: before" "$(hi resume)"
+case $(cat "$kit/VERSION.md") in *-rc.*) ln=/download/v5-preview/ ;; *) ln=/releases/latest/download/ ;; esac
+has "the kickoff's link fits the version" "$ln" "$(grep '^> First check' "$kit/START-HERE.md")"
 # --- high volume
 cp "$C/CLAUDE.md" "$W/before.md"; ok "grow needs git" 2 "$(q sh "$kit/setup/grow" "$C")"
 gi() { git -C "$C" -c user.name=t -c user.email=t@example.com -c commit.gpgsign=false "$@"; }

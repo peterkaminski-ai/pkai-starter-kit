@@ -1,0 +1,11 @@
+# What only the session holding the desk may commit. Read by scripts/git-hooks/pre-commit
+# from the last commit, so an unsaved edit here changes nothing. * matches any depth.
+memory/*
+CLAUDE.md
+INTEGRATOR.md
+rulings.md
+venues.md
+agents.list
+.claude/*
+scripts/*
+shared-state.txt

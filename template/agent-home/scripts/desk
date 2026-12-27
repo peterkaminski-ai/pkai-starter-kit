@@ -8,6 +8,8 @@
 #   sh scripts/desk end                SessionEnd: release the desk if we hold it
 #   sh scripts/desk guard              PreToolUse on Write/Edit/MultiEdit/NotebookEdit
 #   sh scripts/desk take [<session-id>] [--force]  take the desk (the person said so)
+#   sh scripts/desk release            give it up (this session must hold it)
+#   sh scripts/desk holds              exit 0 if this session holds it, 1 if not
 #   sh scripts/desk status             print who holds the desk
 #
 # Hooks pass a JSON payload on stdin; `take` and `status` read none.
@@ -37,6 +39,11 @@ if [ -z "$home" ] || [ ! -d "$home" ]; then
 fi
 D="$home/.desk"
 L="$D/lease"
+
+# A house that runs many sessions can ask that no session takes the desk by itself
+# (setup/grow writes this file). Then only `take`, on the person's word, claims it.
+ASK=""
+[ "$(head -n 1 "$home/.claude/desk-mode" 2>/dev/null | tr -d '\r')" = ask ] && ASK=1
 
 now_epoch() { date +%s 2>/dev/null || echo 0; }
 
@@ -71,6 +78,12 @@ json_str() {
     printf "%s", out
   }'
 }
+
+# In a house that asks, an idle holder keeps the desk for a day (four hours on Windows,
+# where a dead process can't be seen).
+if [ -n "$ASK" ] && [ -z "${PKAI_DESK_STALE_MINUTES:-}" ]; then
+  if on_windows; then STALE_MIN=240; else STALE_MIN=1440; fi
+fi
 
 session_ok() {
   case $1 in ''|*[!A-Za-z0-9._-]*) return 1 ;; esac
@@ -208,10 +221,33 @@ waiting_list() { # bg folders with DONE, or guest folders with a handoff
     [ -d "$d" ] || continue
     b=$(basename "$d")
     [ "$b" = archive ] && continue
+    [ -f "$d/HELD" ] && continue
     if [ -f "$d/DONE" ]; then echo "bg/$b"
     else case $b in guest-*) [ -f "$d/handoff.md" ] && echo "bg/$b" ;; esac
     fi
   done
+  # Anything dropped in inbox/, by the person or another agent.
+  for f in "$home"/inbox/*; do
+    [ -f "$f" ] && echo "inbox/$(basename "$f" | tr ' ' '_')"
+  done
+  # Notes from the other agents: agents.list has one "name|kind|folder" per line.
+  [ -f "$home/agents.list" ] || return 0
+  tr -d '\r' < "$home/agents.list" | while IFS='|' read -r who kind where; do
+    case $who in ''|'#'*) continue ;; esac
+    for f in "$where"/notes/*.md; do
+      [ -f "$f" ] && echo "$(printf '%s' "$who" | tr ' ' '_'):notes/$(basename "$f" | tr ' ' '_')"
+    done
+  done
+}
+
+waiting_short() { # the list, capped, for one line of context
+  printf '%s\n' "$1" | awk 'NF { n++; if (n <= 8) s = s (s ? " " : "") $0 } END { if (n > 8) s = s " and " (n - 8) " more"; print s }'
+}
+
+due_text() { # what the open list says to raise today
+  [ -f "$home/scripts/open" ] || return 0
+  o=$(sh "$home/scripts/open" due 2>/dev/null)
+  [ -n "$o" ] && printf 'Due on the open list (raise one at a time, at a natural pause; run "sh scripts/open asked <id>" as you do):\n%s\n' "$o"
 }
 
 mark_told() { # record the waiting list as told, and when
@@ -232,9 +268,9 @@ notice_line() { # one line if something new is waiting and the last notice is ol
   case $at in ''|*[!0-9]*) at=0 ;; esac
   [ $(( ($(now_epoch) - at) / 60 )) -ge "$NOTICE_MIN" ] || return 0
   count=$(printf '%s\n' "$w" | grep -c .)
-  if [ "$count" -eq 1 ]; then what="1 background handoff is"; else what="$count background handoffs are"; fi
+  if [ "$count" -eq 1 ]; then what="1 thing is"; else what="$count things are"; fi
   mark_told
-  echo "Handoffs: $what waiting ($(printf '%s ' $w | sed 's/ $//')). Tell the person in one line, for example: \"$what waiting; say 'integrate' when it suits.\" Integrate with the foreground-background skill when they say so."
+  echo "Inbox: $what waiting to be filed ($(waiting_short "$w")). Tell the person in one line, and file when it suits them. See *The desk, and what comes in*."
 }
 
 # --- the commands ---------------------------------------------------------------
@@ -244,6 +280,11 @@ cmd_start() {
   sid=$(json_str session_id)
   session_ok "$sid" || exit 0
   why=""
+  if [ -n "$ASK" ] && [ "$(holder_session)" != "$sid" ]; then
+    if [ -d "$L" ] && ! lease_stale; then who_has="Another session holds it."; else who_has="Nobody holds it."; fi
+    say_context SessionStart "Desk: this session doesn't have it. $who_has In this house a session takes the desk only when the person asks it to. Writes to memory/, CLAUDE.md and .claude/ are blocked until then. When a task will leave work behind, run: sh scripts/work start \"<what it is>\""
+    exit 0
+  fi
   if claim "$sid"; then
     :
   elif [ "$(holder_session)" = "$sid" ]; then
@@ -259,9 +300,12 @@ cmd_start() {
     text=$why
     if [ -n "$w" ]; then
       text="${text:+$text
-}Waiting to integrate: $(printf '%s ' $w | sed 's/ $//'). Mention it to the person in one line; integrate when they say so (foreground-background skill)."
+}Waiting to be filed: $(waiting_short "$w"). Mention it in one line; file it when they say so, or at wrap-up. See *The desk, and what comes in*."
       mark_told
     fi
+    o=$(due_text)
+    [ -n "$o" ] && text="${text:+$text
+}$o"
     say_context SessionStart "$text"
     exit 0
   fi
@@ -282,6 +326,7 @@ cmd_turn() {
     notice_line
     return 0
   fi
+  [ -n "$ASK" ] && return 0
   if [ -z "$h" ] || lease_stale; then
     # The desk is free. Say so once; taking it is the person's choice.
     if [ -n "$(guest_folder "$sid")" ] && [ ! -f "$D/guests/$sid.told-free" ]; then
@@ -313,7 +358,7 @@ cmd_guard() {
   read_payload
   sid=$(json_str session_id)
   session_ok "$sid" || exit 0
-  [ -n "$(guest_folder "$sid")" ] || exit 0       # not a guest: allow
+  [ -n "$ASK" ] || [ -n "$(guest_folder "$sid")" ] || exit 0       # not a guest: allow
   [ "$(holder_session)" = "$sid" ] && exit 0      # holds the desk: allow
   p=$(json_str file_path)
   [ -n "$p" ] || p=$(json_str notebook_path)
@@ -328,7 +373,9 @@ cmd_guard() {
   case $f in
     "$r/memory"|"$r/memory/"*|"$r/claude.md"|"$r/.claude"|"$r/.claude/"*)
       g=$(guest_folder "$sid")
-      reason="This session is a guest: another session holds the desk, so memory/, CLAUDE.md and .claude/ are the foreground's to change. Put this change in your handoff ($g/handoff.md) instead, or ask the person whether to take the desk."
+      if [ -n "$ASK" ]; then
+        reason="This session doesn't hold the desk, so memory/, CLAUDE.md and .claude/ aren't its to change. Put this in your handoff and run sh scripts/work wrap. Take the desk only if the person has asked this session to."
+      else reason="This session is a guest: another session holds the desk, so memory/, CLAUDE.md and .claude/ are the foreground's to change. Put this change in your handoff ($g/handoff.md) instead, or ask the person whether to take the desk."; fi
       printf '{"hookSpecificOutput":{"hookEventName":"PreToolUse","permissionDecision":"deny","permissionDecisionReason":"%s"}}\n' "$(json_escape "$reason")"
       ;;
   esac
@@ -379,7 +426,12 @@ case ${1:-} in
   end)    cmd_end ;;
   guard)  cmd_guard ;;
   take)   cmd_take "${2:-}" "${3:-}" ;;
+  release)
+    sid=${CLAUDE_CODE_SESSION_ID:-}
+    if session_ok "$sid" && [ "$(holder_session)" = "$sid" ]; then break_stale; echo "The desk is free."
+    else echo "This session doesn't hold the desk." >&2; exit 1; fi ;;
+  holds) session_ok "${CLAUDE_CODE_SESSION_ID:-}" && [ "$(holder_session)" = "$CLAUDE_CODE_SESSION_ID" ]; exit $? ;;
   status) cmd_status ;;
-  *) echo "usage: sh scripts/desk start|turn|end|guard|take <session-id> [--force]|status" >&2; exit 2 ;;
+  *) echo "usage: sh scripts/desk start|turn|end|guard|take <session-id> [--force]|release|holds|status" >&2; exit 2 ;;
 esac
 exit 0

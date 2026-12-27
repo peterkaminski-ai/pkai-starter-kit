@@ -13,31 +13,33 @@ Together they are your **house**: the whole thing you build and live in. The two
 
 ```
 ~/  (your home folder)
-  <AgentName> (agent)/          ← the agent home, at the top level, e.g. "Lain (agent)"
+  Agents/<AgentName>/           ← the agent home, e.g. Agents/Lain
     CLAUDE.md                   ← persona: who your agent is
     LINEAGE.md                  ← where your house came from, and where to pull the next version
     memory/                     ← what it remembers, indexed by MEMORY.md
     sessions/                   ← logs of your conversations
     inbox/  outbox/             ← things arriving, drafts awaiting your review
+    open.md                     ← what's waiting, and when it should come back
     bg/                         ← where a second session works, if one opens
     scripts/                    ← the clock and the desk: small scripts that run each turn
     venues.md                   ← the cards that say where your agent may speak outside the house
     .claude/settings.json       ← the hooks that run those scripts
     .claude/skills/             ← the skills it has taken on
   Documents/<your-name>-hq/     ← the headquarters (at the top of home instead, if Documents is synced)
+    house.md                    ← who lives here, and who writes what
     projects/                   ← one folder per thing you work on
     library/pkai/               ← the library, and its one bookshelf so far
     pkai-starter-kit/           ← this kit, kept for reference
   Documents/<your-name>-private/ ← only once it's needed: health, family and money matters, kept apart and never shared
 ```
 
-On Windows the two folders are `C:\Users\<you>\<AgentName> (agent)\` and `C:\Users\<you>\Documents\<your-name>-hq\`. Three rules hold the layout together:
+On Windows the two folders are `C:\Users\<you>\Agents\<AgentName>\` and `C:\Users\<you>\Documents\<your-name>-hq\`. Three rules hold the layout together:
 
-- **Side by side, never nested.** The agent home and the HQ are separate folders, and neither ever goes inside the other. A second agent is a sibling, `~/<Second> (agent)/`, never a folder inside the first; it can work in the same HQ. The Desktop app labels each session by its folder, so agents in their own top-level folders are easy to tell apart.
-- **Out of cloud sync, always.** Git looks after both folders, and git and sync engines (iCloud, OneDrive, Dropbox, Google Drive) contend with each other. So neither folder goes in a cloud-synced place. The agent home sits at the top of your home folder; the HQ goes in Documents, unless Documents is synced — iCloud ("Desktop & Documents") and OneDrive often sync it — in which case it sits at the top of your home folder too.
+- **Side by side, never nested.** The agent home and the HQ are separate folders, and neither ever goes inside the other. A second agent is a sibling, `~/Agents/<Second>/`, never a folder inside the first; it can work in the same HQ. The Desktop app labels each session by its folder, and each agent's folder has its own name, so they're easy to tell apart.
+- **Out of cloud sync, always.** Git looks after both folders, and git and sync engines (iCloud, OneDrive, Dropbox, Google Drive) contend with each other. So neither folder goes in a cloud-synced place. The agent home sits in `Agents`, at the top of your home folder; the HQ goes in Documents, unless Documents is synced — iCloud ("Desktop & Documents") and OneDrive often sync it — in which case it sits at the top of your home folder too.
 - **One repo each.** Each folder keeps its own private version history. If git isn't on your computer yet, your agent installs it and sets up the history when it arrives; you don't do anything.
 
-(Houses built from earlier kits keep their agents somewhere else — in a `My Agents` folder, or in `~/.agents` — and that's fine. Nothing about 4.0 asks them to move.)
+(Houses built from earlier kits keep their agents somewhere else — at the top of the home folder with "(agent)" on the end, in a `My Agents` folder, or in `~/.agents` — and that's fine. Nothing asks them to move.)
 
 ## What to call it
 
@@ -80,6 +82,14 @@ People come to this in steps, and the steps are the person's, not the software's
 
 ## The growth path: a larger house
 
-Start with one agent and one HQ. As it earns trust, you widen what it may do on its own (its persona file has an authority table for exactly this). Later, if you want, the same shape scales: a second agent with a different temperament, in its own folder beside the first and its own environment; more projects inside and outside the HQ; the HQ steadily becoming the well-organized memory of your working life.
+Start with one agent and one HQ. As it earns trust, you widen what it may do on its own (its charter has an authority table for exactly this).
+
+Later, if you find a reason, your agent can help you add another. There are three **kinds**, and they differ in what they can touch and what they keep, not in personality:
+
+- a **chief of staff**, the one you start with, who keeps track of everything and gets things done;
+- a **reader**, who answers quick questions from what the house already knows, and can't change anything;
+- an **expert**, who goes deep in one subject and keeps a growing library on it, shared with your other agents or private from them.
+
+Those are kinds, not names. Every agent gets a name of its own from you. And most of the time the answer is something smaller than an agent: a second conversation with the one you have, or a shelf of notes on a subject. `kinds/README.md` has the whole of it. If your house gets very busy, your chief of staff can also grow into a **high-volume** one, built for many sessions at once.
 
 When a house has grown that far — several agents working in parallel, a body of accumulated knowledge that the agents keep and find their way around — it is still a house, just a larger one, and it needs a few conventions a small house doesn't. What grows is capacity, not only size: a larger house can hold more, do more, and stay coherent while it does. Nothing has to be redone to get there; the pattern this kit teaches is the small end of that. The **PKAI benchmark** (`LINEAGE.md` says where it lives) describes the whole of it; the `your-house` book on the shelf is the first stair up.

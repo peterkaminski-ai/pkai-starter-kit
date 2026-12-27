@@ -42,7 +42,7 @@ UTC suits a shared repo: with collaborators in different time zones, it avoids c
 In your agent home, in `sessions/` — one flat folder, dated, whatever project each session was about:
 
 ```
-<Name> (agent)/
+Agents/<Name>/
 ├── CLAUDE.md
 ├── memory/
 ├── sessions/

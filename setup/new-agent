@@ -1,0 +1,212 @@
+#!/bin/sh
+# new-agent — makes one agent's home from an answers file, in one go.
+#
+#   sh setup/new-agent ANSWERS            make it
+#   sh setup/new-agent --show ANSWERS     say what it would make and what the agent could
+#                                         touch, and make nothing
+#
+# The answers file has one "key: value" per line:
+#   kind: chief | reader | expert
+#   name: Juniper            the agent's own name; the person chooses it
+#   person: Dana
+#   hq: /Users/dana/Documents/dana-hq
+#   chief: /Users/dana/Agents/Wren       reader and expert: the first agent's home
+#   what_for: two or three sentences     chief and expert
+#   subject: growing vegetables          expert
+#   rule: one rule of the subject        expert; repeat the line for each rule
+#   private: yes                         expert; its own folders, hidden from the others
+#   agents_dir: /Users/dana/Agents       optional; default is Agents in the home folder
+#
+# It never overwrites: if the home exists, it stops. It sends nothing and installs nothing.
+# Portable POSIX sh (macOS, Linux, Git Bash on Windows); no Python, Node or jq.
+set -u
+kit=$(cd "$(dirname "$0")/.." && pwd) || exit 2
+die() { echo "new-agent: $*" >&2; exit 2; }
+show=""; [ "${1:-}" = --show ] && { show=1; shift; }
+A=${1:-}; [ -f "$A" ] || die "give an answers file (see the top of this script)"
+get() { tr -d '\r' < "$A" | sed -n "s/^$1:[ 	]*//p" | head -n 1 | sed 's/[ 	]*$//'; }
+slug() { printf '%s' "$1" | tr 'A-Z' 'a-z' | tr -cs 'a-z0-9' '-' | sed 's/^-//; s/-$//'; }
+win=""; case $(uname -s 2>/dev/null) in MINGW*|MSYS*|CYGWIN*) win=1 ;; esac
+path() { p=$1; case $p in "~"/*) p="$HOME/${p#"~"/}" ;; esac
+  if [ -n "$win" ]; then cygpath -m "$p"; else printf '%s' "$p"; fi; }
+
+KIND=$(get kind); NAME=$(get name); PERSON=$(get person); HQ=$(path "$(get hq)"); CHIEF_HOME=$(get chief)
+WHAT_FOR=$(get what_for); SUBJECT=$(get subject); PRIVATE=$(get private)
+RULES=$(tr -d '\r' < "$A" | sed -n 's/^rule:[ 	]*/- /p')
+dir=$(get agents_dir); dir=$(path "${dir:-$HOME/Agents}")
+case $KIND in chief|reader|expert) ;; *) die "kind must be chief, reader or expert" ;; esac
+[ -n "$NAME" ] || die "the agent needs a name, and the person chooses it"
+case $NAME in .*|-*|*[/\\:\*\?\"\<\>\|\{\}\&\'\`\$]*) die "that name can't be a folder name: $NAME" ;; esac
+case $PERSON in ''|*[\"\\\`\$]*) die "person: a plain name, please" ;; esac
+[ -d "$HQ" ] || die "no headquarters at '$HQ'"
+case "$dir/" in "$HQ"/*) die "agents never live inside the headquarters" ;; esac
+case $dir in *OneDrive*|*Dropbox*|*"Mobile Documents"*|*CloudStorage*|*"Google Drive"*) die "that folder is cloud-synced; agents live outside sync: $dir" ;; esac
+case $PRIVATE in yes|no|'') ;; *) die "private: yes or no" ;; esac
+[ "$PRIVATE" = yes ] && [ "$KIND" != expert ] && die "only an expert can be private"
+HOME_DIR="$dir/$NAME"; CHIEF=""
+[ -e "$HOME_DIR" ] && die "something is already at $HOME_DIR; nothing was changed"
+if [ "$KIND" = chief ]; then
+  [ -n "$WHAT_FOR" ] || WHAT_FOR="They haven't settled on one thing yet; help them find a good first project."
+  CHIEF=$NAME
+else
+  [ -n "$CHIEF_HOME" ] || die "chief: the first agent's home folder"
+  CHIEF_HOME=$(path "$CHIEF_HOME")
+  [ -f "$CHIEF_HOME/CLAUDE.md" ] || die "no agent at $CHIEF_HOME"
+  CHIEF=$(basename "$CHIEF_HOME" | sed 's/ (agent)$//')
+fi
+SHELF=""; RECORD=""; SOURCES=""; charter=charter.md; OWN=""
+if [ "$KIND" = expert ]; then
+  [ -n "$SUBJECT" ] || die "an expert needs a subject"
+  [ -n "$WHAT_FOR" ] || die "what_for: what will the expert do for them?"
+  [ -n "$RULES" ] || RULES="- None yet. When $PERSON gives you one, offer the exact line for this section."
+  s=$(slug "$SUBJECT"); [ -n "$s" ] || s=$(slug "$NAME"); [ -n "$s" ] || die "give the subject a short name in plain letters"
+  if [ "$PRIVATE" = yes ]; then
+    # Named for the agent, not the subject: a folder name is the first thing anyone sees.
+    OWN="$(dirname "$HQ")/$(slug "$NAME")-private"; charter=charter-private.md
+    [ -e "$OWN" ] && die "something is already at $OWN; nothing was changed"
+    SHELF="$OWN/library"; RECORD="$OWN/record"; SOURCES="$OWN/sources"
+  else
+    SHELF="$HQ/library/$s"; RECORD="$HQ/projects/$s/record"; SOURCES="$HQ/projects/$s/sources"
+  fi
+fi
+
+if [ -n "$show" ]; then
+  art=a; [ "$KIND" = expert ] && art=an
+  echo "$NAME, $art $KIND, would live in $HOME_DIR"
+  case $KIND in
+    chief) echo "Reads: anything. Writes: its home and $HQ. Asks first: everything else, every send, every push." ;;
+    reader) echo "Reads: this house, $CHIEF's memory, the web. Not password folders, or private folders it has been told about."
+      echo "Writes: new notes for $CHIEF, in its own home. Nothing else, and its settings enforce that."
+      echo "Keeps: a log of your conversations, in its own home. $CHIEF can read it." ;;
+    expert) if [ "$PRIVATE" = yes ]; then
+        echo "Reads and writes: its home and $OWN. Nothing else, unless you name it."
+        echo "Tells the other agents nothing. Afterwards their settings are changed so they refuse its folders;"
+        echo "that stops an agent wandering in, and it isn't a lock."
+      else echo "Reads: the headquarters, and $CHIEF's memory. Writes: its home, $SHELF, $HQ/projects/$s"; fi
+      echo "Never sends, posts, spends or books." ;;
+  esac
+  exit 0
+fi
+
+# Every blank the kit uses must be one we fill. Checked on the kit's files, before the
+# person's own words go in, because those may hold anything.
+for b in $(cat "$kit/kinds/$KIND"/charter*.md "$kit"/kinds/reader/home/*.md "$kit"/kinds/reader/home/scripts/* "$kit"/kinds/reader/home/dot-claude/* | grep -o '{{[A-Z_]*}}' | sort -u); do
+  case $b in "{{HOME}}"|"{{NAME}}"|"{{PERSON}}"|"{{CHIEF}}"|"{{CHIEF_HOME}}"|"{{HQ_PATH}}"|"{{WHAT_FOR}}"|"{{SUBJECT}}"|"{{RULES}}"|"{{SHELF}}"|"{{RECORD}}"|"{{SOURCES}}") ;; *) die "the kit has a blank this script doesn't know: $b" ;; esac
+done
+
+# Fill the blanks in one file. Values are data: nothing in them is read as a pattern.
+export NAME PERSON CHIEF CHIEF_HOME WHAT_FOR SUBJECT RULES SHELF RECORD SOURCES
+HQ_PATH=$HQ; export HQ_PATH
+fill() { # FROM TO
+  AGENT_HOME="$HOME_DIR" awk '
+    function put(s,  k, i, out, best, bk) {
+      out = ""
+      while ((i = index(s, "{{")) > 0) {
+        out = out substr(s, 1, i - 1); s = substr(s, i + 2); k = index(s, "}}")
+        if (k == 0) return out "{{" s
+        bk = substr(s, 1, k - 1); s = substr(s, k + 2)
+        out = out (bk == "HOME" ? ENVIRON["AGENT_HOME"] : (bk in ENVIRON) ? ENVIRON[bk] : "{{" bk "}}")
+      }
+      return out s
+    }
+    { print put($0) }' "$1" > "$2"
+}
+
+tmp="$dir/.new-agent.$$"
+trap 'rm -rf "$tmp"' EXIT; trap 'exit 1' HUP INT TERM
+mkdir -p "$tmp" || die "can't write in $dir"
+T="$kit/template/agent-home"
+mkdir -p "$tmp/scripts" "$tmp/.claude/skills"
+if [ "$KIND" = reader ]; then
+  K="$kit/kinds/reader/home"
+  mkdir -p "$tmp/notes/filed" "$tmp/turns"
+  for f in reader-start turn-log guard; do fill "$K/scripts/$f" "$tmp/scripts/$f" || die "couldn't write $f"; done
+  fill "$K/README.md" "$tmp/README.md"
+  if [ -n "$win" ]; then fill "$K/dot-claude/settings.windows.json" "$tmp/.claude/settings.json"
+  else fill "$K/dot-claude/settings.json" "$tmp/.claude/settings.json"; fi
+  skills="find-it-again"
+else
+  mkdir -p "$tmp/memory" "$tmp/sessions" "$tmp/inbox" "$tmp/outbox" "$tmp/bg"
+  cp "$T/memory/MEMORY.md" "$tmp/memory/"; cp "$T/rulings.md" "$tmp/"; cp "$T/scripts/desk" "$T/scripts/open" "$tmp/scripts/"
+  cp "$T/README.md" "$tmp/README.md"; cp "$T/dot-claude/settings.json" "$tmp/.claude/settings.json"
+  if [ "$KIND" = chief ]; then
+    cp "$T/agents.list" "$tmp/"
+    skills="pull-from-benchmark save-a-memory wrap-up-this-session start-a-project venue-card widen-a-boundary heads-up foreground-background find-it-again review-and-prune import-chatgpt-history fair-copy-a-transcript phone-path send-for-review add-an-agent keep-a-shelf"
+  else
+    [ "$PRIVATE" = yes ] || mkdir -p "$tmp/notes/filed"
+    skills="pull-from-benchmark save-a-memory wrap-up-this-session widen-a-boundary find-it-again review-and-prune phone-path send-for-review foreground-background keep-a-shelf"
+    [ "$PRIVATE" = yes ] && skills="$skills import-chatgpt-history"
+  fi
+fi
+cp "$T/scripts/now" "$T/scripts/now-hook" "$tmp/scripts/"; cp "$T/venues.md" "$tmp/"; cp "$kit/.gitignore" "$tmp/.gitignore"
+chmod +x "$tmp"/scripts/* 2>/dev/null
+for k in $skills; do cp -R "$kit/skills/$k" "$tmp/.claude/skills/$k" || die "no skill $k in the kit"; done
+grep -v '^<!-- kind: ' "$kit/kinds/$KIND/$charter" | awk 'NF || seen { seen = 1; print }' > "$tmp/charter.raw" || die "no charter"
+fill "$tmp/charter.raw" "$tmp/CLAUDE.md"; rm -f "$tmp/charter.raw"
+v=$(tr -d '\r' < "$kit/VERSION.md" | grep '^v' | head -n 1); day=$(date +%Y-%m-%d)
+cat > "$tmp/LINEAGE.md" <<EOF
+# Lineage
+
+\`\`\`yaml
+name: $NAME
+version: 1.0.0
+grows_from: pkai-starter-kit $v ($KIND)
+lineage:
+  - pkai-starter-kit $v · $day · Peter Kaminski, with Freya · read
+$(sed -n '/^lineage:/,/^licence:/p' "$kit/LINEAGE.md" | grep '^  - ' | head -n 3)
+licence: MPL-2.0
+pull_from: https://github.com/peterkaminski-ai/pkai-benchmark
+changes: 1.0.0 — $day — built from the kit
+\`\`\`
+
+$NAME, in $PERSON's house, built $day.
+EOF
+if [ "$KIND" != reader ]; then
+  m() { printf -- '---\nname: %s\ntype: %s\ndescription: %s\n---\n\n%s\n\n**How I know:** the builder wrote this at setup, %s.\n' "$(printf %s "$1" | tr _ -)" "$2" "$3" "$4" "$day" > "$tmp/memory/$1.md"
+        printf -- '- [%s](%s.md) — %s\n' "$5" "$1" "$6" >> "$tmp/memory/MEMORY.md"; }
+  printf '\n' >> "$tmp/memory/MEMORY.md"
+  m agent_name fact "Who I am: $NAME" "I am **$NAME**. $PERSON chose the name." "Who I am" "$NAME"
+  m user_name user "Who I work for" "**$PERSON**." "$PERSON" "who I work for"
+  m origin project "When I was built, from what, and where everything is" "Built $day from the PKAI starter kit $v ($KIND). My home is \`$HOME_DIR\`; the headquarters is \`$HQ\`.${OWN:+ My own headquarters is \`$OWN\`.}" "Origin" "built $day from kit $v"
+fi
+
+# Everything is ready; now put it in place.
+mv "$tmp" "$HOME_DIR" || die "couldn't put the home in place"
+trap - EXIT
+if [ "$KIND" = expert ]; then
+  mkdir -p "$SHELF" "$RECORD" "$SOURCES"
+  [ -n "$OWN" ] && cp "$kit/.gitignore" "$OWN/.gitignore"
+  for x in library:"$SHELF" record:"$RECORD" sources:"$SOURCES"; do
+    to=${x#*:}; [ -f "$to/README.md" ] || fill "$kit/kinds/expert/skeleton/${x%%:*}.md" "$to/README.md"
+  done
+fi
+house="$HQ/house.md"
+[ -f "$house" ] || fill "$kit/template/hq/house.md" "$house"
+# A private expert's row says it exists and nothing about its subject.
+if [ "$PRIVATE" = yes ]; then row="| $NAME | expert, private | between $PERSON and $NAME; no other agent reads its folders | \`$HOME_DIR\` and \`$OWN\` |"; w=""
+else
+  case $KIND in chief) for_="keeps track of everything and gets it done" ;; reader) for_="answers questions; changes nothing" ;; expert) for_=$SUBJECT ;; esac
+  row="| $NAME | $KIND | $for_ | \`$HOME_DIR\` |"; w=""
+  [ "$KIND" = expert ] && w="| \`library/$s/\` and \`projects/$s/\` | $NAME |"
+fi
+ROW=$row W=$w awk '
+  /^\| Agent \|/ { inlist = 1 }
+  inlist && !/^\|/ { print ENVIRON["ROW"]; inlist = 0 }
+  { print }
+  END { if (inlist) print ENVIRON["ROW"]; if (ENVIRON["W"] != "") print ENVIRON["W"] }' "$house" > "$house.tmp" && mv "$house.tmp" "$house"
+if [ "$KIND" != chief ] && [ "$PRIVATE" != yes ]; then
+  [ -f "$CHIEF_HOME/agents.list" ] || cp "$T/agents.list" "$CHIEF_HOME/agents.list"
+  printf '%s|%s|%s\n' "$NAME" "$KIND" "$HOME_DIR" >> "$CHIEF_HOME/agents.list"
+fi
+echo "made: $HOME_DIR"
+[ -n "$OWN" ] && echo "made: $OWN"
+if [ "$PRIVATE" = yes ]; then
+  echo "still to do: make the other agents refuse these folders. For each other agent's home:"
+  echo "  sh setup/fence \"<that home>\" \"$HOME_DIR\" \"$OWN\""
+elif [ "$KIND" = reader ]; then
+  # Folders already private when a reader arrives have to be fenced from it too.
+  tr -d '\r' < "$house" | awk -F'|' '$3 ~ /expert, private/ { print $5 }' | grep -o '`[^`]*`' | tr -d '`' | while IFS= read -r d; do
+    sh "$kit/setup/fence" "$HOME_DIR" "$d"; done
+  for d in "$(dirname "$HQ")"/*-private; do [ -d "$d" ] && sh "$kit/setup/fence" "$HOME_DIR" "$d"; done
+fi
+exit 0

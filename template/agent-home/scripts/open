@@ -1,0 +1,52 @@
+#!/bin/sh
+# open — the open list: what's waiting, and when it should come back.
+#
+#   sh scripts/open                                 list what's open
+#   sh scripts/open add KIND YYYY-MM-DD "one line"  KIND is todo, question or continue
+#   sh scripts/open due                             what to bring up now (session start runs this)
+#   sh scripts/open asked O-003                     the person was asked about this today
+#   sh scripts/open later O-003 YYYY-MM-DD          bring it back then
+#   sh scripts/open close O-003 "why"               done, answered, or dropped on their word
+#
+# The list is open.md beside this folder: one line per item, readable and editable
+# by hand. At most three items a day are raised, counted per day and not per session.
+# Portable POSIX sh; no Python, Node or jq.
+here=$(cd "$(dirname "$0")/.." && pwd) || exit 1
+F="$here/open.md"; T="$here/.desk"; LIMIT=${PKAI_OPEN_LIMIT:-3}
+today=${PKAI_TODAY:-$(date +%Y-%m-%d)}
+die() { echo "open: $*" >&2; exit 2; }
+isdate() { case $1 in [0-9][0-9][0-9][0-9]-[01][0-9]-[0-3][0-9]) return 0 ;; esac; return 1; }
+line_of() { grep -n "^- \[ \] $1 " "$F" 2>/dev/null | head -n 1 | cut -d: -f1; }
+need() { case $1 in O-[0-9]*) ;; *) die "which item? for example O-003" ;; esac; n=$(line_of "$1"); [ -n "$n" ] || die "$1 isn't open"; }
+clean() { printf '%s' "$1" | tr '\r\n\t' '   '; }
+asked_today() { cat "$T/asked-$today" 2>/dev/null; }
+[ -f "$F" ] || printf '# Open list\n\nWhat is waiting, and when it should come back. Kept with `scripts/open`; fine to edit by hand.\n\n' > "$F" || die "can't write $F"
+
+case ${1:-list} in
+  list) grep '^- \[ \] ' "$F" || echo "Nothing is open." ;;
+  add)
+    case ${2:-} in todo|question|continue) ;; *) die 'usage: open add todo|question|continue YYYY-MM-DD "one line"' ;; esac
+    isdate "${3:-}" || die "the date should look like 2027-01-31"
+    [ -n "${4:-}" ] || die "what is it? one line"
+    last=$(sed -n 's/^- \[.\] O-0*\([0-9][0-9]*\) .*/\1/p' "$F" | sort -n | tail -n 1)
+    id=$(printf 'O-%03d' $(( ${last:-0} + 1 )))
+    printf -- '- [ ] %s · %s · %s · %s\n' "$id" "$3" "$2" "$(clean "$4")" >> "$F" || die "couldn't write"
+    echo "$id added, to come back $3" ;;
+  due)
+    done_=$(asked_today); count=$(printf '%s\n' "$done_" | grep -c .)
+    room=$((LIMIT - count)); [ "$room" -gt 0 ] || exit 0
+    grep '^- \[ \] ' "$F" | while IFS= read -r l; do
+      id=$(printf '%s' "$l" | awk '{print $4}'); d=$(printf '%s' "$l" | awk '{print $6}')
+      isdate "$d" || continue
+      [ "$(printf '%s\n%s\n' "$d" "$today" | sort | head -n 1)" = "$d" ] || continue
+      printf '%s\n' "$done_" | grep -qx "$id" && continue
+      printf '%s\t%s\n' "$d" "$l"
+    done | sort | head -n "$room" | cut -f2- | sed 's/^- \[ \] /  /' ;;
+  asked) need "${2:-}"; mkdir -p "$T"; asked_today | grep -qx "$2" || echo "$2" >> "$T/asked-$today"
+    echo "$(asked_today | grep -c .) of $LIMIT raised today" ;;
+  later) need "${2:-}"; isdate "${3:-}" || die "the date should look like 2027-01-31"
+    awk -v n="$n" -v d="$3" 'NR==n { $6=d } { print }' "$F" > "$F.tmp" && mv "$F.tmp" "$F" && echo "$2 comes back $3" ;;
+  close) need "${2:-}"; [ -n "${3:-}" ] || die "say why, in a few words"
+    WHY=" — closed $today: $(clean "$3")" awk -v n="$n" 'NR==n { sub(/^- \[ \]/, "- [x]"); print $0 ENVIRON["WHY"]; next } { print }' "$F" > "$F.tmp" && mv "$F.tmp" "$F" && echo "$2 closed" ;;
+  *) sed -n '2,13s/^# \{0,1\}//p' "$0"; exit 2 ;;
+esac

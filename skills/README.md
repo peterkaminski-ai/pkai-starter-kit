@@ -15,6 +15,8 @@ Skills are seeds, not the lesson. Each one is the printed-book version of someth
 | `save-a-memory` | One fact → one small file plus one index line, with a *Why* and *How I know* (heard or read). | project-management · Memory Across Sessions |
 | `find-it-again` | Finds what the house already has — a memory, a log, a decision, a file — in the right order, and says how sure the record is. | your-house · A Larger House |
 | `review-and-prune` | Reviews memory on a rhythm: merge, delete, and propose what has become a rule for the charter. | keeping-yourself-safe · Where Instructions Take Hold |
+| `add-an-agent` | Works out whether another agent is needed at all, and if so makes a reader or an expert, shows its limits, tests them, and hands it over. Retires one, too. | `kinds/README.md` |
+| `keep-a-shelf` | A small library on one subject: pages by the question they answer, with sources and dates, rechecked when they go stale. | your-house · A Larger House |
 | `wrap-up-this-session` | Closes a session so nothing is lost at `/clear`: open threads, the log, memory, commit, "it's now safe to clear or archive." | project-management · Session Logs, Session Rhythm |
 | `start-a-project` | The wish, the questions, the container (folder or repo), README and status file, a first plan for review. | project-management · Writing the Wish, Project as Repo, Starting a New Project |
 | `check-my-setup` | Desktop app current, the Code tab, the agent's environment on its home alone, the HQ reachable, Remote Control, the desk, git present and named (and finished, if it was still installing), no cloud-sync fight, a review surface, backups, secrets. Smallest fix each. | getting-started; keeping-yourself-safe · Backups and Secrets |
@@ -38,9 +40,9 @@ Skills are seeds, not the lesson. Each one is the printed-book version of someth
 
 ## Which are installed at setup
 
-Setup installs these in every new house, without asking; everything else stays on the shelf, one copied folder away.
+`setup/new-agent` installs these for a chief of staff, without asking (a reader gets only `find-it-again`; an expert gets its own shorter list, in the script); everything else stays on the shelf, one copied folder away.
 
-- **Every house:** `pull-from-benchmark`, `save-a-memory`, `wrap-up-this-session`, `start-a-project`, `venue-card`, `widen-a-boundary`, `foreground-background`, `heads-up`. Every house has a foreground and can have background instances and guests (the desk lease), so the last two come with it; the charter's authority rules rely on `widen-a-boundary`.
+- **Every house:** `pull-from-benchmark`, `save-a-memory`, `wrap-up-this-session`, `start-a-project`, `venue-card`, `widen-a-boundary`, `foreground-background`, `heads-up`, `add-an-agent`, `keep-a-shelf`. Every house has a foreground and can have background instances and guests (the desk lease), so the last two come with it; the charter's authority rules rely on `widen-a-boundary`.
 - **The history suite:** `find-it-again`, `review-and-prune`, `import-chatgpt-history`, `fair-copy-a-transcript`.
 - **The phone path:** `phone-path`, `send-for-review`.
 - **On the shelf, take when ready:** `before-your-first-room`, `test-a-charter-edit`, `make-a-skill`, `choose-a-name`, `choose-a-version-scheme`, `assign-an-id`, `check-my-setup`, `art-director`.

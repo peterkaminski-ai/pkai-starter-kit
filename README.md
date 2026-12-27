@@ -6,7 +6,7 @@ A starter kit for building your own personal AI agent — a persistent, file-bas
 
 This kit is a **reference, not a house**. You don't move into it — you (and Claude, doing the heavy lifting) *read* it and build your own house from it: an **agent home** for your agent's persona and memory, and a **headquarters** for your projects and working files. The build takes one guided conversation.
 
-This is **V4.2**: the kit that sets up an agent entirely in the Claude Desktop app, with no terminal, for **brand-new people**. **If you already have a house built from 3.x (or an earlier kit), stay put:** 4.2 is not an upgrade, and there's nothing to install. Keep your house and start using the Desktop app with it.
+This is a **draft of V5**, not a release. It sets up your first agent entirely in the Claude Desktop app, with no terminal, as V4 did. What's new is what comes after: that agent can help you add others when you have a reason to. **If you already have a house, nothing is reinstalled:** your agent can take the `add-an-agent` and `keep-a-shelf` skills on their own.
 
 It is the *shaped* version of the **PKAI benchmark** — the fuller statement of what an agent could be — modified to be a better place to start. `LINEAGE.md` says where it came from and where the next version will be; `SHAPING.md` says what was left out and what was added. Everything in it is a standalone unit — a skill is one folder, a chapter is one file, a safety section is one block in a persona — so an improvement is one unit, offered and taken by pull, and never a reinstall. `CONTRIBUTING.md` says how to offer one.
 
@@ -30,7 +30,10 @@ You've been asked to help a person set up their own agent. **Read `BUILD.md`** �
 - **`REQUIREMENTS.md`** — what you need: account, computer basics, and the two *surfaces* (a chat surface and a review surface).
 - **`ARCHITECTURE.md`** — the shape of what you're building: agent home, headquarters, the house they make together, and the stairs a house climbs.
 - **`WAIVER.md`** — the participation waiver; agreeing to it is the first step of setup.
-- **`personas/`** — the persona your agent starts from, a chief of staff who's also good company, and two other voices to borrow from later.
+- **`kinds/`** — the three kinds of agent this kit can make, with a finished charter for each. You start with a chief of staff.
+- **`voices/`** — two other ways for an agent to sound, to borrow from later.
+- **`setup/`** — the small scripts that make an agent's home. Your agent runs them; you don't have to.
+- **`charter/`** and **`tools/`** — for people working on the kit: the sections every charter shares, the script that assembles them, and the tests.
 - **`skills/`** — self-contained skills your agent can take on, one folder each, each carrying its own lineage, licence and credits so it can travel alone. `skills/README.md` says which to install for which way of working.
 - **`template/`** — the folder skeletons the build instantiates: `agent-home/` and `hq/`.
 - **`library/pkai/`** — the small shelf of books that comes with your agent (setup moves the library into your HQ, at `<HQ>/library/pkai/`; other bookshelves can sit beside it later):

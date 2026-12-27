@@ -1,0 +1,25 @@
+#!/bin/sh
+# turn-log — keeps the conversation in turns/<date>.md. Run by the harness, so it can't be
+# forgotten and costs nothing: `prompt` when a message arrives, `reply` when the turn ends.
+# Portable POSIX sh. Never fails the turn.
+home=$(cd "$(dirname "$0")/.." && pwd) || exit 0
+case ${1:-} in prompt) key=prompt; who="{{PERSON}}" ;; reply) key=last_assistant_message; who="{{NAME}}" ;; *) exit 0 ;; esac
+text=$(tr -d '\r\n' | awk -v key="$key" '{
+  s = $0
+  if (!match(s, "[{,][ \t]*\"" key "\"[ \t]*:[ \t]*\"")) exit
+  s = substr(s, RSTART + RLENGTH); out = ""
+  while (match(s, /["\\]/)) {
+    out = out substr(s, 1, RSTART - 1); c = substr(s, RSTART, 1)
+    if (c == "\"") { s = ""; break }
+    n = substr(s, RSTART + 1, 1); s = substr(s, RSTART + 2)
+    if (n == "n") out = out "\n"; else if (n == "t") out = out "\t"; else if (n == "r") out = out
+    else if (n == "u") { out = out "\\u" } else out = out n
+  }
+  printf "%s", out }')
+[ -n "$text" ] || exit 0
+mkdir -p "$home/turns" 2>/dev/null
+f="$home/turns/$(date +%Y-%m-%d).md"
+[ -f "$f" ] || printf '# Turns, %s\n' "$(date +%Y-%m-%d)" > "$f" 2>/dev/null
+if [ "$key" = prompt ]; then printf '\n---\n\n## %s\n' "$(date +%H:%M:%S)" >> "$f" 2>/dev/null; fi
+printf '\n**%s:**\n\n%s\n' "$who" "$text" >> "$f" 2>/dev/null
+exit 0

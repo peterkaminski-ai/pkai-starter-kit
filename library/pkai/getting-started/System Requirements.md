@@ -32,14 +32,14 @@ Setup takes about half an hour, longer if git has to install. You don't have to 
 
 A house is two folders, side by side, never one inside the other:
 
-- **Your agent home** — a folder named after your agent, with "(agent)" on the end, at the top of your home folder. For an agent named Lain:
-  - **Mac:** `~/Lain (agent)/`
-  - **Windows:** `C:\Users\YourName\Lain (agent)\`
+- **Your agent home** — a folder named after your agent, in an `Agents` folder at the top of your home folder. For an agent named Lain:
+  - **Mac:** `~/Agents/Lain/`
+  - **Windows:** `C:\Users\YourName\Agents\Lain\`
 - **Your HQ** — a folder named `yourname-hq`, also at the top of your home folder, right beside it:
   - **Mac:** `~/yourname-hq/`
   - **Windows:** `C:\Users\YourName\yourname-hq\`
 
-If you later add a second agent, it gets its own folder beside the first, like `~/Wren (agent)/`, never a folder inside another agent's.
+If you later add a second agent, it gets its own folder beside the first, like `~/Agents/Wren/`, never a folder inside another agent's.
 
 ## Important: Cloud Sync Folders
 

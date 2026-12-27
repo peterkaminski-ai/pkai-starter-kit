@@ -1,0 +1,20 @@
+#!/bin/sh
+# pre-commit — in this agent's home, refuse a commit to shared state from a session that
+# doesn't hold the desk. It catches an agent that forgot; it isn't a wall. Commits the
+# person makes by hand always pass. If the machinery is missing it says so and allows.
+[ -n "${CLAUDE_CODE_SESSION_ID:-}${CLAUDECODE:-}" ] || exit 0
+top=$(git rev-parse --show-toplevel 2>/dev/null) || exit 0
+list=$(git show HEAD:shared-state.txt 2>/dev/null) || { echo "pre-commit: no shared-state.txt committed yet; nothing is guarded" >&2; exit 0; }
+[ -f "$top/scripts/desk" ] || { echo "pre-commit: scripts/desk is missing; nothing is guarded" >&2; exit 0; }
+CLAUDE_PROJECT_DIR="$top" sh "$top/scripts/desk" holds && exit 0
+set -f
+pats=$(printf '%s\n' "$list" | tr -d '\r' | grep -v '^#' | grep .)
+hits=$(git -c core.quotePath=false diff --cached --no-renames --name-only | while IFS= read -r p; do
+  for pat in $pats; do case "$p" in ($pat) echo "  $p"; break ;; esac; done
+done)
+[ -n "$hits" ] || exit 0
+{ echo "pre-commit: refused. This session doesn't hold the desk, and only the desk commits these:"
+  printf '%s\n' "$hits"
+  echo "Put the change in your handoff and run: sh scripts/work wrap"
+  echo "Take the desk only if the person has asked this session to."; } >&2
+exit 1

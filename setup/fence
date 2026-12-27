@@ -1,0 +1,33 @@
+#!/bin/sh
+# fence — make one agent's settings refuse one or more folders.
+#
+#   sh setup/fence AGENT_HOME FOLDER...
+#
+# It adds Read and Edit deny rules to AGENT_HOME/.claude/settings.json, and to the shell
+# sandbox's list if the agent has one. Running it twice changes nothing the second time.
+# A new rule reaches a session when it next starts. What this is worth: it stops an agent
+# wandering in. A script the agent runs can still open the files, unless the agent has a
+# sandbox. It isn't a lock.
+set -u
+die() { echo "fence: $*" >&2; exit 2; }
+[ $# -ge 2 ] || die "usage: fence AGENT_HOME FOLDER..."
+S="$1/.claude/settings.json"; shift
+[ -f "$S" ] || die "no settings at $S"
+grep -q '"deny": *\[' "$S" || die "no \"deny\" list in $S; add \"permissions\": { \"deny\": [] } first"
+for d in "$@"; do
+  d=$(printf '%s' "$d" | tr '\\' '/' | sed 's#/*$##'); [ -n "$d" ] || die "empty folder name"
+  case $d in *\"*) die "that folder name has a quote in it" ;; [A-Za-z]:/*) r="/$(printf '%s' "$d" | cut -c1 | tr 'A-Z' 'a-z')$(printf '%s' "$d" | cut -c3-)" ;; /*) r=$d ;; *) die "give the full path: $d" ;; esac
+  if grep -qF "\"Read(/$r/**)\"" "$S"; then echo "already refused: $d"; continue; fi
+  RULE=$r RAW=$d awk '
+    function add(line, items,   i, head, tail, pad) {   # items: joined by \n
+      i = match(line, /\[/); head = substr(line, 1, i); tail = substr(line, i + 1)
+      match(line, /^ */); pad = substr(line, 1, RLENGTH) "  "
+      gsub(/\n/, ",\n" pad, items)
+      print head; printf "%s%s", pad, items
+      if (tail ~ /^ *\]/) { print ""; sub(/^ */, "", tail); print substr(pad, 3) tail } else { print ","; if (tail !~ /^ *$/) print pad tail }
+    }
+    !a && /"deny": *\[/ { a = 1; add($0, "\"Read(/" ENVIRON["RULE"] "/**)\"\n\"Edit(/" ENVIRON["RULE"] "/**)\""); next }
+    !b && /"denyRead": *\[/ { b = 1; add($0, "\"" ENVIRON["RAW"] "\""); next }
+    { print }' "$S" > "$S.tmp" && mv "$S.tmp" "$S" || die "couldn't change $S"
+  echo "refused from now on: $d"
+done

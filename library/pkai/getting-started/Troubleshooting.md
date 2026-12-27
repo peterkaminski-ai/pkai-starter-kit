@@ -10,7 +10,7 @@ You're probably in the chat, not the Code tab. Switch to the **Code** tab and st
 
 ### My agent doesn't seem to be itself
 
-Check which environment the session is in. Your agent's environment is on its agent home, the `<AgentName> (agent)` folder; a session started on some other folder is plain Claude Code, with no persona and no memory. Start a new session in your agent's environment.
+Check which environment the session is in. Your agent's environment is on its agent home, the `Agents/<AgentName>` folder; a session started on some other folder is plain Claude Code, with no persona and no memory. Start a new session in your agent's environment.
 
 ### A session says it's a guest
 

@@ -80,7 +80,7 @@ What doesn't live there: a `CLAUDE.md`, even in a repo of its own — a project'
 
 ## Where the folders go
 
-Your agent home and HQ are wherever setup put them: the agent home at the top of your home folder, as `<Name> (agent)`, and the HQ in Documents as `<yourname>-hq` (or beside the agent home, if Documents is synced). Neither is ever inside the other. A project with its own repo goes outside the HQ, and wherever it goes, **don't put it inside iCloud, OneDrive, Dropbox, or any cloud-synced directory.** Git and cloud sync collide and produce conflicts and corruption.
+Your agent home and HQ are wherever setup put them: the agent home in `Agents`, at the top of your home folder, and the HQ in Documents as `<yourname>-hq` (or beside the agent home, if Documents is synced). Neither is ever inside the other. A project with its own repo goes outside the HQ, and wherever it goes, **don't put it inside iCloud, OneDrive, Dropbox, or any cloud-synced directory.** Git and cloud sync collide and produce conflicts and corruption.
 
 On a Mac, `~/Documents` is often synced to iCloud, and on Windows, OneDrive often syncs Documents, so a folder near the top of your home folder is the safer choice. This book uses `~/repos/<name>/` for a repo of its own.
 

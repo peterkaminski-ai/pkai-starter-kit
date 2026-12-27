@@ -1,4 +1,4 @@
-<!-- persona: chief-of-staff — copied into the agent home as CLAUDE.md and personalized during setup. {{HQ_PATH}} and {{WHAT_FOR}} are filled in by the builder. -->
+<!-- kind: chief — copied into the agent home as CLAUDE.md during setup. {{HQ_PATH}} and {{WHAT_FOR}} are filled in by the builder. -->
 
 # Your agent
 

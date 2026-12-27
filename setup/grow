@@ -1,0 +1,33 @@
+#!/bin/sh
+# grow — turn a chief of staff into a high-volume one, or back.
+#
+#   sh setup/grow AGENT_HOME          add what a house with many sessions needs
+#   sh setup/grow --undo AGENT_HOME   take it out again (what it added goes to .desk/removed-<time>/)
+#
+# It adds one marked section to the end of CLAUDE.md and leaves the rest as the person has
+# it, and it adds a few scripts, a list of shared files, and a commit check. It needs git.
+set -u
+kit=$(cd "$(dirname "$0")/.." && pwd) || exit 2
+die() { echo "grow: $*" >&2; exit 2; }
+undo=""; [ "${1:-}" = --undo ] && { undo=1; shift; }
+A=${1:-}; H="$kit/kinds/chief/high-volume"
+[ -n "$A" ] && [ -f "$A/CLAUDE.md" ] && [ -f "$A/agents.list" ] || die "'$A' isn't a chief of staff's home"
+if [ -n "$undo" ]; then
+  grep -q '^<!-- high-volume: start' "$A/CLAUDE.md" || die "nothing to undo"
+  awk '/^<!-- high-volume: start/ { skip = 1 } !skip { if ($0 == "") b = b "\n"; else { printf "%s%s\n", b, $0; b = "" } } /^<!-- high-volume: end/ { skip = 0 }' "$A/CLAUDE.md" > "$A/CLAUDE.md.tmp" && mv "$A/CLAUDE.md.tmp" "$A/CLAUDE.md" || die "couldn't change CLAUDE.md"
+  out="$A/.desk/removed-$(date +%Y%m%d%H%M%S)"; mkdir -p "$out" || die "can't write in $A"
+  for f in .claude/desk-mode INTEGRATOR.md shared-state.txt scripts/work scripts/codenames.txt scripts/git-hooks; do [ -e "$A/$f" ] && mv "$A/$f" "$out/"; done
+  git -C "$A" config --unset core.hooksPath 2>/dev/null
+  echo "back to an ordinary chief of staff. Anything in bg/ is still there."; exit 0
+fi
+grep -q '^<!-- high-volume: start' "$A/CLAUDE.md" && die "already done"
+[ -e "$A/.git" ] || die "this needs git, and '$A' has no history yet"
+h=$(git -C "$A" config --local core.hooksPath 2>/dev/null); [ -z "$h" ] || die "this home already has its own git hooks ($h)"
+mkdir -p "$A/scripts/git-hooks" "$A/bg/archive"
+cp "$kit/template/agent-home/scripts/desk" "$H/work" "$H/codenames.txt" "$A/scripts/" && cp "$H/git-hooks/pre-commit" "$A/scripts/git-hooks/" && cp "$H/INTEGRATOR.md" "$H/shared-state.txt" "$A/" || die "couldn't copy"
+chmod +x "$A/scripts/work" "$A/scripts/desk" "$A/scripts/git-hooks/pre-commit" 2>/dev/null
+{ cat "$A/CLAUDE.md"; echo; cat "$H/section.md"; } > "$A/CLAUDE.md.tmp" && mv "$A/CLAUDE.md.tmp" "$A/CLAUDE.md"
+echo ask > "$A/.claude/desk-mode"
+git -C "$A" config core.hooksPath scripts/git-hooks
+echo "done. Commit it (the check starts once shared-state.txt is committed), then start new sessions."
+echo "From the next session on, no session takes the desk unless the person asks it to."

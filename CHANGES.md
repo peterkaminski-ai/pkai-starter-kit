@@ -2,6 +2,21 @@
 
 Written for an agent to read when it pulls a new release. Newest first. Each entry says what changed and why, so a house can decide what to take; nothing here installs itself.
 
+## 5.0.0-draft.1 — 2026-12-27, not released
+
+**One kit, several kinds of agent.** You still start with one agent, a chief of staff, and setup asks nothing new. When you have a reason, that agent helps you add another.
+
+- **Three kinds:** chief of staff, reader and expert (`kinds/README.md`). They differ in what they can touch and what they keep. Kinds aren't names: every agent is named by its person, and experts get names that can't be mixed up.
+- **`add-an-agent`** first looks for something smaller than an agent, then makes one, shows its limits before building, and tests them after. It can retire one too.
+- **`keep-a-shelf`**: a small, sourced, dated library on one subject, for any agent.
+- **One way in.** A guest's handoff, a reader's note and an expert's note all wait for the session that holds the desk, and are filed the same way. A note is a report, not an order.
+- **The open list** (`open.md`, `scripts/open`): questions, to-dos and unfinished work, each with a date to come back, at most three raised a day (#46). Wrapping up now says where each piece of work landed (#13, in part).
+- **`rulings.md`** keeps when a boundary was widened and in what words, so the charter stays short.
+- **A high-volume chief of staff** (`setup/grow`), for a house with many sessions open: no session takes the desk unless asked, work has codenames and a queue, and git refuses commits to shared files without the desk. It can be undone.
+- **Agents live in `~/Agents/<Name>/`.** Existing houses stay where they are.
+- **`setup/new-agent`** makes a home in one step, which means far fewer permission prompts.
+- `personas/` is gone: the charter is `kinds/chief/charter.md`, assembled from `charter/` and `kinds/chief/parts/`, and the two voices are in `voices/`.
+
 ## 4.2.1 — 2026-12-15
 
 **One safety sentence that should have been there.** Released with `pkai-benchmark` 4.2.1.

@@ -1,0 +1,66 @@
+#!/bin/sh
+# work — the sessions of a busy house: who is doing what, what's waiting to be filed,
+# and where everything landed. Each piece of work is a folder, bg/<codename>/.
+#
+#   sh scripts/work start "what it is"     a codename and a folder for this session
+#   sh scripts/work resume CODENAME        this session carries on with that folder
+#   sh scripts/work wrap [CODENAME]        ready to file (needs handoff.md)
+#   sh scripts/work queue | status
+#   sh scripts/work land CODENAME project|continue|done|dropped "where, or why"   (desk)
+#   sh scripts/work hold CODENAME "why" | unhold CODENAME                         (desk)
+#   sh scripts/work archive CODENAME                                              (desk)
+#
+# In the folder: RUNNING (which session has it), DONE (wrapped, waiting), HELD (stopped,
+# with a reason), LANDED (where it went). Portable POSIX sh.
+set -u
+home=$(cd "$(dirname "$0")/.." && pwd) || exit 1
+B="$home/bg"; n=""; sid=${CLAUDE_CODE_SESSION_ID:-}; stamp() { date '+%Y-%m-%d %H:%M'; }
+die() { echo "work: $*" >&2; exit 1; }
+folder() { n=${1:-}; case $n in ''|*[!a-z0-9-]*|archive) die "which codename?" ;; esac; [ -d "$B/$n" ] || die "no work called $n"; }
+unmark() { for m; do rm -f "${B:?}/${n:?}/${m:?}"; done; }      # stops if any part is empty
+mine() { [ -n "$sid" ] || return 1; for r in "$B"/*/RUNNING; do [ -f "$r" ] && [ "$(sed -n 's/^session=//p' "$r")" = "$sid" ] && basename "$(dirname "$r")" && return 0; done; return 1; }
+holds() { CLAUDE_PROJECT_DIR="$home" sh "$home/scripts/desk" holds || die "only the session holding the desk does that"; }
+run() { { echo "session=$sid"; echo "pid=${CLAUDE_PID:-}"; echo "host=$(uname -n)"; echo "since=$(stamp)"; } > "$B/$n/RUNNING"; }
+state() {
+  if [ -f "$1/HELD" ]; then echo "held: $(head -n 1 "$1/HELD")"
+  elif [ -f "$1/DONE" ]; then echo "waiting to be filed"
+  elif [ -f "$1/RUNNING" ]; then
+    p=$(sed -n 's/^pid=//p' "$1/RUNNING")
+    case $(uname -s) in MINGW*|MSYS*|CYGWIN*) p="" ;; esac
+    if [ -n "$p" ] && ! kill -0 "$p" 2>/dev/null; then echo "not landed; its process is gone (the app may have resumed it, so ask)"; else echo "running, since $(sed -n 's/^since=//p' "$1/RUNNING")"; fi
+  elif [ -f "$1/LANDED" ]; then echo "landed: $(tail -n 1 "$1/LANDED")"
+  else echo "not landed"; fi; }
+cmd=${1:-status}; [ $# -gt 0 ] && shift
+case $cmd in
+  start)
+    what=${1:-}; [ -n "$what" ] || die 'say what it is: sh scripts/work start "tidy the recipe index"'
+    have=$(mine) && die "this session already has $have"
+    mkdir -p "$B/archive"
+    set -- $(tr -d '\r' < "$home/scripts/codenames.txt")
+    k=$(( ($(date +%s) + $$) % $# )); i=0
+    while [ "$i" -lt "$k" ]; do i=$((i + 1)); first=$1; shift; set -- "$@" "$first"; done
+    for c; do [ -e "$B/archive/$c" ] && continue; mkdir "$B/$c" 2>/dev/null && { n=$c; break; }; done
+    [ -n "$n" ] || die "every codename has been used; add some to scripts/codenames.txt"
+    run; printf -- '---\ncodename: %s\nstarted: %s\n---\n\n# %s\n' "$n" "$(stamp)" "$what" > "$B/$n/task.md"
+    echo "$n: work in bg/$n/" ;;
+  resume)
+    case ${1:-} in ''|*[!a-z0-9-]*|archive) die "which codename?" ;; esac
+    [ -d "$B/archive/$1" ] && [ ! -d "$B/$1" ] && mv "$B/archive/$1" "$B/$1" && echo "brought back from the archive"
+    folder "$1"; run; unmark DONE; echo "$n is this session's; read task.md, status.md and handoff.md first" ;;
+  wrap) x=${1:-$(mine)} || die "this session has no work folder"; folder "$x"
+    [ -s "$B/$n/handoff.md" ] || die "write bg/$n/handoff.md first"
+    : > "$B/$n/DONE"; unmark RUNNING; echo "$n is waiting to be filed. $(CLAUDE_PROJECT_DIR="$home" sh "$home/scripts/desk" status)" ;;
+  queue) ls -tr "$B"/*/DONE 2>/dev/null | while IFS= read -r f; do d=$(dirname "$f"); [ -f "$d/HELD" ] || basename "$d"; done ;;
+  status) CLAUDE_PROJECT_DIR="$home" sh "$home/scripts/desk" status
+    for d in "$B"/*/; do [ -d "$d" ] || continue; c=$(basename "$d"); [ "$c" = archive ] && continue; printf '  %-12s %s\n' "$c" "$(state "${d%/}")"; done ;;
+  land) holds; folder "${1:-}"; case ${2:-} in project|continue|done|dropped) ;; *) die "landed as what? project, continue, done or dropped" ;; esac
+    [ -n "${3:-}" ] || die "say where it went, or why"
+    [ -f "$B/$n/RUNNING" ] && die "$n is still running; it wraps first"
+    printf '%s · %s · %s\n' "$(stamp)" "$2" "$(printf '%s' "$3" | tr '\r\n' '  ')" >> "$B/$n/LANDED"; unmark DONE HELD; echo "$n landed: $2" ;;
+  hold) holds; folder "${1:-}"; [ -n "${2:-}" ] || die "say why"; printf '%s' "$2" | tr '\r\n' '  ' > "$B/$n/HELD"; echo "$n is held" ;;
+  unhold) holds; folder "${1:-}"; unmark HELD; echo "$n is back in line" ;;
+  archive) holds; folder "${1:-}"; [ -f "$B/$n/LANDED" ] || die "$n hasn't landed anywhere"
+    for m in RUNNING DONE HELD; do [ -f "$B/$n/$m" ] && die "$n is $(state "$B/$n")"; done
+    mkdir -p "$B/archive"; mv "$B/$n" "$B/archive/$n" && echo "$n archived" ;;
+  *) sed -n '5,13s/^# \{0,1\}//p' "$0"; exit 2 ;;
+esac

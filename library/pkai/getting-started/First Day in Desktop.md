@@ -8,7 +8,7 @@ The Desktop app has more than one tab, and the Code tab is small and easy to mis
 
 ## Your agent's environment
 
-Your agent has one environment in the app, set up on its agent home (the folder named `<AgentName> (agent)` at the top of your home folder). Keep it selected when you start a session. Don't make extra environments for the same agent; one is all it needs.
+Your agent has one environment in the app, set up on its agent home (the folder with your agent's name, in `Agents` at the top of your home folder). Keep it selected when you start a session. Don't make extra environments for the same agent; one is all it needs.
 
 ## Folder access
 

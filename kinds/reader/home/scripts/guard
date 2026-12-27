@@ -1,0 +1,27 @@
+#!/bin/sh
+# guard — the reader may create a new note in notes/, and write nothing else. Runs before
+# every Write, Edit and NotebookEdit. Unlike the desk's guard this one refuses when it
+# isn't sure: a reader that can't write a note is a nuisance; one that can write
+# anywhere isn't a reader.
+no() { printf '{"hookSpecificOutput":{"hookEventName":"PreToolUse","permissionDecision":"deny","permissionDecisionReason":"%s"}}\n' "$1"; exit 0; }
+home=$(cd "$(dirname "$0")/.." && pwd) || no "The guard couldn't find this home."
+payload=$(cat | tr -d '\r\n')
+str() { printf '%s' "$payload" | awk -v key="$1" '{
+  s = $0
+  if (!match(s, "[{,][ \t]*\"" key "\"[ \t]*:[ \t]*\"")) exit
+  s = substr(s, RSTART + RLENGTH); out = ""
+  while (length(s) > 0) { c = substr(s, 1, 1)
+    if (c == "\\") { out = out substr(s, 2, 1); s = substr(s, 3) } else if (c == "\"") break
+    else { out = out c; s = substr(s, 2) } }
+  printf "%s", out }'; }
+[ "$(str tool_name)" = Write ] || no "You write only new notes. To change something in the house, leave a note; to correct a note, write another."
+p=$(str file_path); [ -n "$p" ] || no "No file name was given."
+case $p in *..*) no "Use the plain path to a new file in notes/." ;; esac
+norm() { q=$1
+  case $(uname -s 2>/dev/null) in MINGW*|MSYS*|CYGWIN*) q=$(cygpath -m "$q" 2>/dev/null || printf '%s' "$q") ;; esac
+  printf '%s' "$q" | tr '\\' '/' | tr 'A-Z' 'a-z'; }
+f=$(norm "$p"); n="$(norm "$home")/notes/"; r="$(norm "$(cd "$home" && pwd -P)")/notes/"
+case $f in "$n"*) rest=${f#"$n"} ;; "$r"*) rest=${f#"$r"} ;; notes/*) rest=${f#notes/} ;; *) no "You write only in notes/, in your own home. If something should change elsewhere, leave a note about it." ;; esac
+case $rest in */*|''|.*) no "One new file, directly in notes/." ;; *.md) ;; *) no "A note's name ends in .md." ;; esac
+[ -e "$home/notes/$(basename "$(printf '%s' "$p" | tr '\\' '/')")" ] && no "That note exists. Notes are never changed; write a new one."
+exit 0

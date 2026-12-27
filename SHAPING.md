@@ -19,7 +19,8 @@ The benchmark is at the `pull_from` address in `LINEAGE.md`. Same layout as the 
 |---|---|
 | **`START-HERE.md`** and **`BUILD.md`** — the guided build, the kickoff message | The benchmark isn't installed; it's read. It has no setup path, on purpose. |
 | **`WAIVER.md`**, as the first gate of setup | The benchmark asks nothing of anyone. |
-| **`personas/`** — one persona, ready to personalize, and two other voices | Shaped from `CHARTER.md`: the spine plus a voice, minus the larger-house sections other than rooms and their cards. |
+| **`charter/`, `kinds/`, `voices/`** — the shared sections, a finished charter for each kind of agent, and two other voices | Shaped from `CHARTER.md`. Each kind's charter is assembled from its own parts and the shared ones when we make a release (`tools/assemble.py`), so a safety section is the same text in all of them. |
+| **`setup/`** — small scripts that make an agent's home, fence off a private one, and grow a busy one | The benchmark isn't installed. |
 | **`template/`** — the folder skeletons the build instantiates | The benchmark describes the shape; the kit ships the empty folders. |
 | **`REQUIREMENTS.md`**, the getting-started book's install pages, and the *Moving from V2* note | Onboarding. The benchmark assumes a house exists. |
 
@@ -40,3 +41,7 @@ The benchmark is at the `pull_from` address in `LINEAGE.md`. Same layout as the 
 ## A note on direction
 
 Lessons arrive in the benchmark first. A house that finds something better reports it back; if it's good, the benchmark takes it; the kit takes it from the benchmark at the next shaping. The kit never leads the benchmark, and the benchmark never pushes into a house.
+
+## In 5.0 (draft)
+
+This draft was built in the kit first, and nothing in it is in the benchmark yet. That's backwards from the rule above. Before a release, the shared sections, the kinds and the new skills go into the benchmark, and the kit is shaped from there.

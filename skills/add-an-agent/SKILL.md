@@ -54,11 +54,18 @@ Tell them, in your own plain words, what it could read, where it could write, an
 
 Run the same line without `--show`. It makes the home beside yours, adds it to `house.md`, and lists it in your `agents.list` so its notes reach you. It never overwrites anything. If it stops, read what it said and fix that; don't build the home by hand around it.
 
-**Then for a private expert, fence it.** Run the `setup/fence` line it prints, once for each other agent's home, **yours included**. Changing your own settings may bring up a permission prompt, or be blocked. If it's blocked, show them the block and the two lines to add, and let them add them. Delete the answers file and any mention of the subject. The fence reaches you when your next session starts, so suggest wrapping up soon.
+**Then for a private expert, fence it, with the person's hand on it.** This step changes the settings of every other agent here, **yours included**, so that they refuse the new folders. Claude Code's auto mode will probably refuse to let you do it, and it's right to: an agent shouldn't change what agents may do on its own. Don't try it and don't look for another way. Instead:
 
-Say what the fence is worth, once: it stops an agent wandering in. It isn't a lock. Anyone who can use this computer can open the folder.
+1. Say what's about to change: "Each of us will refuse to open <name>'s folders."
+2. Ask them to switch to **Manual mode** (the mode picker, or Shift+Tab).
+3. Run the `setup/fence` line that `new-agent` printed, once for each other agent. They read it and approve it.
+4. They switch back.
 
-**Start its history.** If git is here, `git init -b main` in its home and make a first commit. For a private expert do its own headquarters too. Never a remote.
+**It isn't private until this is done,** so say so if they stop here, and put it on the open list for tomorrow. Delete the answers file and any mention of the subject. The fence reaches each agent when its next session starts, so suggest wrapping up soon.
+
+Say what the fence is worth, once: it stops an agent wandering in. It isn't a lock. A script can get past it, and anyone who can use this computer can open the folder.
+
+**Start its history.** If git is here, `git init -b main` in its home (a reader's too, since it can't do its own) and make a first commit. For a private expert do its own headquarters too. Never a remote.
 
 ## 5. Test the limits
 

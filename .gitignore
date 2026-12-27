@@ -35,3 +35,8 @@ $RECYCLE.BIN/
 
 # The desk lease (scripts/desk): live session state, never history
 .desk/
+
+# Which session has a piece of work, and whether it's wrapped: live state too
+bg/*/RUNNING
+bg/*/DONE
+bg/*/HELD

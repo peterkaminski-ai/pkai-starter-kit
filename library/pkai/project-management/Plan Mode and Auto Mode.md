@@ -1,6 +1,6 @@
 # Plan Mode and Auto Mode
 
-Claude Code has four permission modes, and two ways to move between them: the Desktop app's mode picker, and Shift+Tab. Knowing what each one does — and which one you should be in for the task at hand — keeps the loop smooth.
+Claude Code has four permission modes. In the Desktop app you change them with the **+** beside the message box, then **Permission mode**. Knowing what each one does — and which one you should be in for the task at hand — keeps the loop smooth.
 
 ## The four modes
 
@@ -13,7 +13,7 @@ In order of how aggressive Claude Code is allowed to be:
 
 ## How to switch
 
-Choose a mode in the Desktop app's mode picker, or press **Shift+Tab** to cycle through them. Switching a few times to see them is safe.
+Click the **+** beside the message box, then **Permission mode**, and choose. (Some versions of the app show a menu under the box instead.) The app remembers your choice for that folder. Switching a few times to see them is safe.
 
 You can also enter plan mode with `/plan`.
 

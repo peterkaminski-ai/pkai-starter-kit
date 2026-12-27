@@ -6,13 +6,15 @@ Your house is built, and you'll meet your agent in the Claude Desktop app. Here 
 
 The Desktop app has more than one tab, and the Code tab is small and easy to miss. The tabs are the icons at the top left: a speech bubble for Chat, and `</>` for Code. Your conversations in the sidebar are sessions, not tabs. Your agent lives in the Code tab. Anywhere else in the app you're talking to the Claude chatbot, which is useful, but it isn't your agent and doesn't know your house.
 
-## Your agent's environment
+## Opening your agent
 
-Your agent has one environment in the app, set up on its agent home (the folder named `<AgentName> (agent)` at the top of your home folder). Keep it selected when you start a session. Don't make extra environments for the same agent; one is all it needs.
+A session started in your agent's own folder is your agent. A session started anywhere else is plain Claude Code, which doesn't know you.
+
+To open your agent: **New session**, then the menu under the message box (it may say **Start from scratch**), then your agent's folder under **Recent**. If it isn't there, choose **Open a folder** and pick the folder named `<AgentName> (agent)` at the top of your home folder. The line at the top of the session tells you: it should say **Started in** and your agent's name. If setup made you an *environment* for your agent, that works too.
 
 ## Folder access
 
-Your agent works in two folders: its agent home and your HQ. Its environment holds only the agent home, so that it's always clear which instructions it reads. The first time it works in your HQ, the app asks your permission; yes is the answer.
+Your agent works in two folders: its agent home and your HQ. You open it in the agent home only, so that it's always clear which instructions it reads. The first time it works in your HQ, the app asks your permission; yes is the answer.
 
 When your agent links you to a file, clicking the link opens it beside the conversation. That works only for folders the session is allowed to use, so your agent asks the app for your HQ before it links into it. If you ever see **"This file is outside this session's folders"**, click **Add folder** if it's your HQ or a project of yours, or ask your agent to fix the link. Adding a folder lets your agent use it for that session and changes nothing in it.
 
@@ -40,7 +42,7 @@ The app can keep your computer awake while your agent works, which is useful for
 
 ## Permission prompts
 
-Your agent asks before it does certain things. Read each prompt before you click. If one doesn't make sense, say no and ask your agent to explain it; your agent can explain any prompt. If you'd rather approve each action yourself for a while, switch to Manual mode in the app's mode picker (or press Shift+Tab). [Permissions Questions](Permissions%20Questions.md) has the long version.
+Your agent asks before it does certain things. Read each prompt before you click. If one doesn't make sense, say no and ask your agent to explain it; your agent can explain any prompt. If you'd rather approve each action yourself for a while, switch to Manual mode: click the **+** beside the message box, then **Permission mode**. [Permissions Questions](Permissions%20Questions.md) has the long version.
 
 ## Notifications
 

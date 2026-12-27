@@ -13,7 +13,7 @@ Claude Code asks before it does things that touch your computer — running a co
 
 The first time you start a session on a folder, the app asks whether you trust the files in it. This is a general Claude Code safety check for any folder — some folders are ones you'd never want an AI assistant running around in unsupervised.
 
-You'll see it during setup, for your HQ, and again when you start your first session in your agent's own environment, on its agent home. A second trust prompt there is expected. For your own agent's folders the answer is yes: you set them up, you're the one running your agent, and trusting them is what lets it do its job.
+You'll see it during setup, for your HQ, and again when you start your first session in your agent's own folder. A second trust prompt there is expected. For your own agent's folders the answer is yes: you set them up, you're the one running your agent, and trusting them is what lets it do its job.
 
 ## The plain-language rule
 
@@ -35,10 +35,10 @@ For commands, anything outbound (leaving your computer), or anything outside you
 
 ## A note on modes
 
-The Desktop app has a mode picker that changes how often your agent asks permission at all. There are four:
+The Desktop app has a **Permission mode** menu (click the **+** beside the message box) that changes how often your agent asks permission at all. There are four:
 
 - **Plan mode** — your agent lays out its intended steps before doing anything.
-- **Manual mode** — your agent asks before each action, and you approve it yourself. Choose it any time you want to see every step; you can switch to it in the mode picker, or by pressing Shift+Tab.
+- **Manual mode** — your agent asks before each action, and you approve it yourself. Choose it any time you want to see every step; you can switch to it in the same menu.
 - **Accept Edits** — edits go through without a prompt; commands and anything else still ask.
 - **Auto mode** — your agent proceeds without asking each time, with a safety layer checking its actions.
 

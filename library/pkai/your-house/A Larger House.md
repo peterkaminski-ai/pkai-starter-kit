@@ -6,7 +6,7 @@ This chapter is the short version. The PKAI benchmark — the fuller statement t
 
 ## What changes
 
-**More than one agent.** A second agent with a different temperament — a rigorous one beside a warm one, an archivist beside a chief of staff — living beside the first in its own agent home — `~/Wren (agent)/` next to `~/Lain (agent)/`, never one inside the other — with its own memory, charter and desktop environment. They share the HQ. They don't share a charter, and they never write each other's memory; if one learns something the other should know, it writes it down where the other will read it, and the other decides.
+**More than one agent.** A second agent with a different temperament — a rigorous one beside a warm one, an archivist beside a chief of staff — living beside the first in its own agent home — `~/Wren (agent)/` next to `~/Lain (agent)/`, never one inside the other — with its own memory and charter. They share the HQ. They don't share a charter, and they never write each other's memory; if one learns something the other should know, it writes it down where the other will read it, and the other decides.
 
 **Foreground and background as a habit.** In a house it's an occasional trick. In a large house it's how the day runs: a foreground you're talking to, several background instances working jobs, each in its own scratch folder, each leaving a handoff. [Foreground and Background](https://github.com/peterkaminski-ai/pkai-benchmark/blob/main/library/pkai/your-house/Foreground%20and%20Background.md), in the PKAI benchmark, is the whole mechanism; a large house just runs it constantly. (The v4 kit doesn't teach this; a better way to work in parallel comes in V5. The desk and guests still work in every house.)
 

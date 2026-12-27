@@ -84,7 +84,7 @@ Your agent home and HQ are wherever setup put them: the agent home at the top of
 
 On a Mac, `~/Documents` is often synced to iCloud, and on Windows, OneDrive often syncs Documents, so a folder near the top of your home folder is the safer choice. This book uses `~/repos/<name>/` for a repo of its own.
 
-Your agent can work in that folder from its usual environment; don't add the folder to the environment. When your agent links you to a file there, it first asks the app to let the session use that folder, so the link opens in the app's file pane.
+Your agent can work in that folder without your opening it there. When your agent links you to a file there, it first asks the app to let the session use that folder, so the link opens in the app's file pane.
 
 ## See also
 

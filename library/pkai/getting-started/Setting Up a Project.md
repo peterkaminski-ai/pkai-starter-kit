@@ -2,7 +2,7 @@
 
 You have a project — maybe it already has some files, maybe you're starting fresh. You want it to have a proper home. This page covers the two homes a project can have, and how to ask your agent for either.
 
-You don't open anything special for a project. You always work through your agent: in the Desktop app's Code tab, start or continue a session in your agent's environment, and tell it what you want. Your agent goes to the project; the project doesn't get its own session. (A Claude app *Project* is a different thing from a project folder in your HQ. This page is about the folder kind.)
+You don't open anything special for a project. You always work through your agent: in the Desktop app's Code tab, start or continue a session in your agent's folder, and tell it what you want. Your agent goes to the project; the project doesn't get its own session. (A Claude app *Project* is a different thing from a project folder in your HQ. This page is about the folder kind.)
 
 ## The usual home: a folder in your HQ
 
@@ -35,7 +35,7 @@ Ask your agent:
 
 > Let's start a project for the garden club's planting guide. It'll be shared with the club, so I think it needs its own repo in ~/repos.
 
-Your agent creates the folder, sets up git there with its first commit, and makes the `README.md` and status file in the repo. Your HQ keeps a one-line pointer to it in `projects/README.md`, so your agent can always find it again. You keep working in your agent's environment; your agent walks over to `~/repos/garden-plan/` when the work is there. The first time it works there, the app may ask your permission, because the folder is outside your house; that's expected.
+Your agent creates the folder, sets up git there with its first commit, and makes the `README.md` and status file in the repo. Your HQ keeps a one-line pointer to it in `projects/README.md`, so your agent can always find it again. You keep working in your agent's folder; your agent walks over to `~/repos/garden-plan/` when the work is there. The first time it works there, the app may ask your permission, because the folder is outside your house; that's expected.
 
 A repo of its own doesn't get a `CLAUDE.md` either. Put the project's conventions in its `README.md`, where you, your agent and any collaborator will all find them. A second `CLAUDE.md` where your agent works only competes with its charter.
 

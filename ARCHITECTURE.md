@@ -45,7 +45,7 @@ This kit says **house**: the agent home and the HQ together, the whole thing you
 
 ## The daily geometry
 
-**You start in the agent home.** In the Claude Desktop app's Code tab, your agent has one **environment**, set on its agent home and nothing else. You pick that environment and start a session; your agent reads its persona and memory, and then it *walks around* to wherever the work is — your HQ, usually, but not only. One environment per agent, and one live session per agent at a time.
+**You start in the agent home.** In the Claude Desktop app's Code tab, you open your agent's own folder, and nothing else, and start a session; your agent reads its persona and memory, and then it *walks around* to wherever the work is — your HQ, usually, but not only. Each agent opens in its own folder, with one live session per agent at a time.
 
 (A Claude app *Project* is a different thing from a project folder in your HQ. When this kit says "project," it means a folder.)
 
@@ -80,6 +80,6 @@ People come to this in steps, and the steps are the person's, not the software's
 
 ## The growth path: a larger house
 
-Start with one agent and one HQ. As it earns trust, you widen what it may do on its own (its persona file has an authority table for exactly this). Later, if you want, the same shape scales: a second agent with a different temperament, in its own folder beside the first and its own environment; more projects inside and outside the HQ; the HQ steadily becoming the well-organized memory of your working life.
+Start with one agent and one HQ. As it earns trust, you widen what it may do on its own (its persona file has an authority table for exactly this). Later, if you want, the same shape scales: a second agent with a different temperament, in its own folder beside the first; more projects inside and outside the HQ; the HQ steadily becoming the well-organized memory of your working life.
 
 When a house has grown that far — several agents working in parallel, a body of accumulated knowledge that the agents keep and find their way around — it is still a house, just a larger one, and it needs a few conventions a small house doesn't. What grows is capacity, not only size: a larger house can hold more, do more, and stay coherent while it does. Nothing has to be redone to get there; the pattern this kit teaches is the small end of that. The **PKAI benchmark** (`LINEAGE.md` says where it lives) describes the whole of it; the `your-house` book on the shelf is the first stair up.

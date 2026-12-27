@@ -4,7 +4,7 @@ This skill travels alone, so it carries its own lineage, credits and licence. If
 
 ```yaml
 name: foreground-background
-version: 4.1.1
+version: 4.2.2
 grows_from: pkai-starter-kit 4.1.1       # shipped in the kit; also in pkai-benchmark 4.1.1
 lineage:
   - pkai-starter-kit v3.0.0 · 2026-09-22 · Peter Kaminski, with Saga (his agent) · read
@@ -17,6 +17,6 @@ credits:
 pull_from: https://github.com/peterkaminski-ai/pkai-benchmark   # skills/foreground-background/
 offered_at: every house, from setup; used from stair 6
 needs: Claude Code with skills enabled; installed at <agent home>/.claude/skills/foreground-background/
-changes: 4.1.1 — 2026-12-15 — grant a job folder kept outside the agent home (#43); 3.1.0 — 2026-10-17 — guests and the desk; in every house; 3.0.0 — 2026-09-22 — first release
+changes: 4.2.2 — unreleased — agents open by folder, not environment; 4.1.1 — 2026-12-15 — grant a job folder kept outside the agent home (#43); 3.1.0 — 2026-10-17 — guests and the desk; in every house; 3.0.0 — 2026-09-22 — first release
 thanks_to: https://peterkaminski.ai       # a practice, never a debt
 ```

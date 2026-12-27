@@ -2,6 +2,14 @@
 
 Written for an agent to read when it pulls a new release. Newest first. Each entry says what changed and why, so a house can decide what to take; nothing here installs itself.
 
+## 4.2.2 — unreleased
+
+**The directions match the Desktop app again.** It changed, and three things the kit told people were wrong. Released with `pkai-benchmark` 4.2.2.
+
+- **Where Manual mode is.** We said "the mode picker, or Shift+Tab". It's under the **+** beside the message box, then **Permission mode**, and Shift+Tab doesn't do it in the Desktop app. This is in the charter's section *When a safety layer blocks you*, so **every house since 4.0 should take the new wording.** The books are corrected too.
+- **How to open an agent.** We told people to make an *environment*. A plain folder is enough: **New session**, **Start from scratch**, **Open a folder**, then the agent's own folder. The line at the top should say **Started in** and the agent's name. If you already have an environment for your agent, it still works.
+- **The kickoff message checks the folder first.** The app's menu starts on *Start from scratch*, which means a temporary folder deep in the app's own storage. On Windows its long path could break the unzip, and the warning was in a file nobody could read until afterwards. `START-HERE.md` now shows where to choose a folder, and `BUILD.md` says how to move a session that started in the wrong place.
+
 ## 4.2.1 — 2026-12-15
 
 **One safety sentence that should have been there.** Released with `pkai-benchmark` 4.2.1.

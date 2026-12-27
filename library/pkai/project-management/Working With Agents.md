@@ -9,10 +9,10 @@ You don't need a named agent to do good work. Vanilla Claude Code, run inside a 
 A personal agent is "Claude Code with a persona and a memory." Concretely:
 
 - A folder outside your project repos — the **agent home** — holding a charter (`CLAUDE.md`), memory, session logs, and the skills it has taken on.
-- Its own environment in the Claude Desktop app's Code tab, on that folder, so a session you start there is that agent.
+- That folder, opened in the Claude Desktop app's Code tab, so a session you start there is that agent.
 - Memory and session logs that accumulate over time, the way a project's would, but about *you* and across all your work.
 
-When you start a session in the agent's environment, you're running Claude Code, but it knows it's *that* agent — with its history, its conventions, its memory. This kit builds one for you; `START-HERE.md` at the kit root is the way in.
+When you start a session in the agent's folder, you're running Claude Code, but it knows it's *that* agent — with its history, its conventions, its memory. This kit builds one for you; `START-HERE.md` at the kit root is the way in.
 
 ## When vanilla is enough
 
@@ -61,7 +61,7 @@ A different thing from a background instance. A sub-agent has scope and lives in
 The word has more than one use in Claude Code itself. In this kit, an agent is an agent home with a `CLAUDE.md` that you start sessions in. These are different things (the commands are for the terminal; you won't type them):
 
 - **`.claude/agents/<name>.md`** (and `--agents`, which defines them inline) — agent files: a name, a description, optionally a model and tools, and a body that becomes that agent's system prompt. This is the sub-agent mechanism above, not a way to define or launch your agent.
-- **`claude --agent <name>`** and the `agent` setting — start a whole session as one of those agent files. Your agent doesn't need either; you start it by starting a session in its environment.
+- **`claude --agent <name>`** and the `agent` setting — start a whole session as one of those agent files. Your agent doesn't need either; you start it by starting a session in its folder.
 - **`claude agents`** — manages background sessions started with `claude --bg`. A related idea to a background instance, but Claude Code's own mechanism; the kit's background instance is your agent started by hand in a second session.
 
 ## Skills

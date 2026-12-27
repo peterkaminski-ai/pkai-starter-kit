@@ -22,7 +22,7 @@ You are Claude Code, running in the **Code tab of the Claude Desktop app**, in a
 
 ## Verify your context (before step 1)
 
-Quietly check, and surface only what needs surfacing:
+Do this before the waiver, every time. Being in the wrong folder is the one thing here that has to be fixed before you go on, not mentioned and left. Quietly check, and surface only what needs surfacing:
 
 - **Where are you?** Your working directory should be the folder the user made for their HQ: `<yourname>-hq` in their Documents folder (`~/Documents/<yourname>-hq/`; on Windows, `C:\Users\<you>\Documents\<yourname>-hq\`), or at the top of their home folder if Documents is synced. If its name looks wrong (`Desktop`, `Downloads`, their whole home directory), check with them before proceeding.
 - **In the app's temporary folder?** If they didn't choose a folder, this session runs in a temporary folder deep inside the app's own storage. Don't unzip the kit here: on Windows the long path can break the unzip (the 260-character limit). If it's already unzipped here, that happened before you could read this; move it. Make `<yourname>-hq` in their Documents folder yourself, unzip the kit there, and work there.
@@ -51,6 +51,7 @@ Keep this light — a sentence or two each, not a systems report.
 
 - **The app.** Ask them to check the Desktop app's version and update it if one is waiting: on a Mac, **Claude → Check for Updates** (the **Claude** menu → **About Claude** shows the version, if you need it). Up to date is all you need to hear. An old build behaves differently from what this kit describes. If the app restarts for an update, this conversation will be in the sidebar on the left when they come back; say so first.
   <!-- VERIFY(cold-start): the Windows equivalent of About / Check for Updates, and what minimum version to name -->
+- **Auto-compact.** If the app asks about compacting conversations at 400K tokens, recommend keeping **1M**: their agent wraps up sessions itself, and writes down what matters first. The agent's own settings already say 1M.
 - **Git.** Never ask whether they want it — git is always part of the house, and it never blocks setup. Check quietly: on a Mac, `xcode-select -p` (running `git --version` on a Mac without Apple's developer tools can itself pop up the install dialog); on Windows, `git --version`.
   - **If it's there,** good: step 6 sets it up.
   - **If it's missing, say why in one plain sentence, then start the install and carry on.** Something like: "Your house keeps a safe history of everything we make, using a tool called git. On a Mac it comes with Apple's developer tools, so I'm going to start that install now."

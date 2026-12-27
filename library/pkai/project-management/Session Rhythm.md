@@ -81,7 +81,7 @@ A persistent agent, like the one your house runs, will run its session-start rou
 Three kinds of breaks worth distinguishing:
 
 - **Quick `/clear`** — the most common. Topic shift, context cleanup, mid-day reset. The agent goes to sleep, wakes up. Memory persists.
-- **Auto-compact** — Claude Code's automatic summarization when the context window is about to hit the wall. Works, but the summary loses texture. Prefer manual `/clear` with a session log.
+- **Auto-compact** — Claude Code's automatic summarization. Works, but the summary loses texture. Prefer manual `/clear` with a session log. On the current large models it now happens at about 400K tokens unless you say otherwise, which is before the half-full point where this chapter tells you to wrap up. So the kit sets it to the full 1M in your agent's settings: you and your agent decide when a session ends. If the app asks whether to compact at 400K, keep 1M. The trade: a session you let run very long uses more of your plan. Wrapping up in good time is what avoids that.
 - **Archive and start a new session** — archive this session in the Desktop app and start a new one in your agent's environment. Same effect as `/clear` for memory purposes; useful when the session itself is acting up. Archive, don't delete.
 
 Don't be afraid of any of these. They're cheap.

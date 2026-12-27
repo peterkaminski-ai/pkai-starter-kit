@@ -78,7 +78,7 @@ If something that should fail works, say so plainly, and don't call it done.
 
 ## 6. Hand over
 
-As at setup: make its environment with them in the Desktop app, on its home folder and nothing else. A new session there, **type hi**, and it should know its own name. If they use a phone, add its folder to the Remote Control list.
+As at setup: open it with them. **New session**, the menu under the message box, **Open a folder**, then the new agent's own folder: click it once, and check that the trust box shows a path ending in its name, not in `Agents`. Then **type hi**, and it should know its own name. If they use a phone, add its folder to the Remote Control list.
 
 Put one line on the open list for a month from now: "Would they miss <name>?"
 

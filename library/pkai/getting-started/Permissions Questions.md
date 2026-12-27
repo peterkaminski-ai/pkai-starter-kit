@@ -13,7 +13,7 @@ Claude Code asks before it does things that touch your computer — running a co
 
 The first time you start a session on a folder, the app asks whether you trust the files in it. This is a general Claude Code safety check for any folder — some folders are ones you'd never want an AI assistant running around in unsupervised.
 
-You'll see it during setup, for your HQ, and again when you start your first session in your agent's own environment, on its agent home. A second trust prompt there is expected. For your own agent's folders the answer is yes: you set them up, you're the one running your agent, and trusting them is what lets it do its job.
+You'll see it during setup, for your HQ, and again when you start your first session in your agent's own folder. A second trust prompt there is expected. For your own agent's folders the answer is yes: you set them up, you're the one running your agent, and trusting them is what lets it do its job.
 
 ## The plain-language rule
 

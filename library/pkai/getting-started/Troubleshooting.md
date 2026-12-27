@@ -6,11 +6,11 @@ Common problems and how to fix them. If you don't see your issue here, describe 
 
 ### I'm talking to Claude, but it doesn't know my house
 
-You're probably in the chat, not the Code tab. Switch to the **Code** tab and start or continue a session in your agent's environment. See [First Day in Desktop](First%20Day%20in%20Desktop.md).
+You're probably in the chat, not the Code tab. Switch to the **Code** tab and start or continue a session in your agent's folder. See [First Day in Desktop](First%20Day%20in%20Desktop.md).
 
 ### My agent doesn't seem to be itself
 
-Check which environment the session is in. Your agent's environment is on its agent home, the `Agents/<AgentName>` folder; a session started on some other folder is plain Claude Code, with no persona and no memory. Start a new session in your agent's environment.
+Check which folder the session is in. Your agent opens in its own folder, `Agents/<AgentName>`; a session started in any other folder is plain Claude Code, with no persona and no memory. The usual slip is choosing `Agents` and not the folder inside it. Start a new session and choose your agent's own folder.
 
 ### A session says it's a guest
 

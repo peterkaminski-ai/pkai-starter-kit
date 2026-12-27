@@ -90,10 +90,10 @@ So the arrangement that makes sense on the phone is the same one that makes sens
 
 The Desktop app and the phone each keep their own list of where your agents live, and nothing keeps them in step for you:
 
-- **Environments**, in the Desktop app: one per agent, set on that agent's own folder. That's how the Desktop app starts a session as that agent.
+- **The folder menu**, under the message box in the Desktop app: open each agent's own folder there once, and it stays under **Recent**. That's how the Desktop app starts a session as that agent.
 - **Folders**, under Settings → Code → Remote Control: the folders your phone can start a session in. The phone knows only this list.
 
-Make them match: one environment and one folder for each agent, the same folder in both, and nothing else in either.
+Make them match: one folder for each agent, the same one in both. Leave out `Agents` itself, because a session there is nobody.
 
 **Setting up the Folders list:**
 

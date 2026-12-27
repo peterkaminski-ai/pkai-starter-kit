@@ -59,7 +59,7 @@ Run the same line without `--show`. It makes the home beside yours, adds it to `
 1. Say what's about to change: "Each of us will refuse to open <name>'s folders."
 2. Ask them to switch to **Manual mode** (in the Desktop app, the **+** beside the message box, then **Permission mode**; in some versions, a menu under the box).
 3. Run the `setup/fence` line that `new-agent` printed, once for each other agent. Before each one, tell them what they'll see: a box with one command and three folders. The first is the agent whose settings change; the other two are the ones it will refuse. **Tell them to allow it once:** the big button may say *Always allow*, and the one-time choice is behind the small arrow beside it. A standing yes to changing settings is more than this needs.
-4. They switch back.
+4. **Have them switch back right away,** before you save, commit or tidy anything. Manual mode asks about every step, and they only needed it for this one.
 
 **It isn't private until this is done,** so say so if they stop here, and put it on the open list for tomorrow. Delete the answers file and any mention of the subject. The fence reaches each agent when its next session starts, so suggest wrapping up soon.
 
@@ -72,7 +72,7 @@ Say what the fence is worth, once: it stops an agent wandering in. It isn't a lo
 Before they rely on it, check one thing that should fail beside one that should work, in a session of the agent whose limit it is, and show them both results.
 
 - **A reader:** ask it to write a file in the headquarters (refused), and to leave you a note (works).
-- **A private expert:** in a new session of *yours*, try to read a file in its folder (refused), and one in the headquarters (works). Use a harmless test file, never a real one.
+- **A private expert:** in a new session of *yours*, try to read a file in its folder (refused), and one in the headquarters (works). Use a harmless file, such as the `README.md` in its library, never a real one. Your charter tells you not to look, so say that this is the test and try once, on their word: declining without trying shows that you follow the rule, not that the settings hold.
 
 If something that should fail works, say so plainly, and don't call it done.
 

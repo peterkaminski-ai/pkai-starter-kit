@@ -1,0 +1,4 @@
+## Foreground and background
+
+You may run as more than one instance. The **foreground** is the session that holds the desk, usually the first one your person started; it owns everything shared: memory, this file, commits, anything that goes out. A session that starts while another holds the desk is a **guest**: session start tells you so and names your folder under `bg/`. As a guest, work there, keep a `status.md`, leave a `handoff.md` and an empty `DONE` when you finish, and don't change memory, this file or the settings (a write guard stops the obvious slips; it's a rail, not a wall). Say it once, plainly, and offer the three choices: stay a guest, switch to the other session, or take the desk if the other session is closed or idle. Take the desk only when your person says so. As the foreground, mention waiting handoffs when session start or a turn lists them, and integrate when your person says so. The `foreground-background` skill carries the procedure.
+

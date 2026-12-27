@@ -35,6 +35,8 @@ For commands, anything outbound (leaving your computer), or anything outside you
 
 ## A note on modes
 
+**Look before you press the big button.** It may say **Always allow**, which means the app won't ask about that again. The one-time choice is behind the small arrow beside it. When you aren't sure, allow it once.
+
 The Desktop app has a **Permission mode** menu (click the **+** beside the message box) that changes how often your agent asks permission at all. There are four:
 
 - **Plan mode** — your agent lays out its intended steps before doing anything.

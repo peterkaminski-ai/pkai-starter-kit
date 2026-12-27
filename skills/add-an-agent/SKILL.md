@@ -58,7 +58,7 @@ Run the same line without `--show`. It makes the home beside yours, adds it to `
 
 1. Say what's about to change: "Each of us will refuse to open <name>'s folders."
 2. Ask them to switch to **Manual mode** (in the Desktop app, the **+** beside the message box, then **Permission mode**; in some versions, a menu under the box).
-3. Run the `setup/fence` line that `new-agent` printed, once for each other agent. They read it and approve it.
+3. Run the `setup/fence` line that `new-agent` printed, once for each other agent. Before each one, tell them what they'll see: a box with one command and three folders. The first is the agent whose settings change; the other two are the ones it will refuse. **Tell them to allow it once:** the big button may say *Always allow*, and the one-time choice is behind the small arrow beside it. A standing yes to changing settings is more than this needs.
 4. They switch back.
 
 **It isn't private until this is done,** so say so if they stop here, and put it on the open list for tomorrow. Delete the answers file and any mention of the subject. The fence reaches each agent when its next session starts, so suggest wrapping up soon.

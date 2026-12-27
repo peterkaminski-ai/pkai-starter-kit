@@ -17,6 +17,6 @@ credits:
 pull_from: https://github.com/peterkaminski-ai/pkai-benchmark   # skills/foreground-background/
 offered_at: every house, from setup; used from stair 6
 needs: Claude Code with skills enabled; installed at <agent home>/.claude/skills/foreground-background/
-changes: 5.0.0-draft.1 — 2026-12-27 — a handoff is a report, not an order; 4.1.1 — 2026-12-15 — grant a job folder kept outside the agent home (#43); 3.1.0 — 2026-10-17 — guests and the desk; in every house; 3.0.0 — 2026-09-22 — first release
+changes: 5.0.0-draft.1 — 2026-12-27 — a handoff is a report, not an order; 4.2.2 — 2026-12-27 — agents open by folder, not environment; 4.1.1 — 2026-12-15 — grant a job folder kept outside the agent home (#43); 3.1.0 — 2026-10-17 — guests and the desk; in every house; 3.0.0 — 2026-09-22 — first release
 thanks_to: https://peterkaminski.ai       # a practice, never a debt
 ```

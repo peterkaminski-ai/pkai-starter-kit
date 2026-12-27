@@ -33,19 +33,59 @@
   },
   "hooks": {
     "SessionStart": [
-      { "hooks": [ { "type": "command", "command": "sh \"$CLAUDE_PROJECT_DIR/scripts/reader-start\" || true", "timeout": 10 } ] }
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "sh \"$CLAUDE_PROJECT_DIR/scripts/reader-start\" || true",
+            "timeout": 10,
+            "onFailure": "continue"
+          }
+        ]
+      }
     ],
     "UserPromptSubmit": [
-      { "hooks": [
-        { "type": "command", "command": "sh \"$CLAUDE_PROJECT_DIR/scripts/now-hook\" || true", "timeout": 5 },
-        { "type": "command", "command": "sh \"$CLAUDE_PROJECT_DIR/scripts/turn-log\" prompt || true", "timeout": 10 }
-      ] }
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "sh \"$CLAUDE_PROJECT_DIR/scripts/now-hook\" || true",
+            "timeout": 5,
+            "onFailure": "continue"
+          },
+          {
+            "type": "command",
+            "command": "sh \"$CLAUDE_PROJECT_DIR/scripts/turn-log\" prompt || true",
+            "timeout": 10,
+            "onFailure": "continue"
+          }
+        ]
+      }
     ],
     "PreToolUse": [
-      { "matcher": "Write|Edit|MultiEdit|NotebookEdit", "hooks": [ { "type": "command", "command": "sh \"$CLAUDE_PROJECT_DIR/scripts/guard\"", "timeout": 10 } ] }
+      {
+        "matcher": "Write|Edit|MultiEdit|NotebookEdit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "sh \"$CLAUDE_PROJECT_DIR/scripts/guard\"",
+            "timeout": 10,
+            "onFailure": "block"
+          }
+        ]
+      }
     ],
     "Stop": [
-      { "hooks": [ { "type": "command", "command": "sh \"$CLAUDE_PROJECT_DIR/scripts/turn-log\" reply || true", "timeout": 10 } ] }
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "sh \"$CLAUDE_PROJECT_DIR/scripts/turn-log\" reply || true",
+            "timeout": 10,
+            "onFailure": "continue"
+          }
+        ]
+      }
     ]
   }
 }

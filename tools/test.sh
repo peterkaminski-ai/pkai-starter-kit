@@ -45,6 +45,8 @@ sh "$kit/setup/fence" "$C" "$O" "$OP" >/dev/null; n1=$(cksum < "$C/.claude/setti
 ok "no blanks left anywhere" "" "$(grep -rl '{{[A-Z_]*}}' "$J" "$O" "$P" "$HQ/house.md" "$HQ/library" "$OP" 2>/dev/null | grep -v /skills/)"
 if [ -z "$win" ] && command -v python3 >/dev/null; then for a in Wren Juniper Osric Pip; do ok "$a's settings are valid JSON" 0 "$(q python3 -m json.tool "$AG/$a/.claude/settings.json")"; done; fi
 # --- the reader's guard
+has "a guard that fails blocks the write" '"onFailure": "block"' "$(grep -A 8 PreToolUse "$P/.claude/settings.json" | cat - "$P/.claude/settings.json" | grep -A 4 scripts/guard)"
+has "line endings stay put" "eol=lf" "$(cat "$C/.gitattributes")"
 g() { printf '{"session_id":"s","tool_name":"%s","tool_input":{"file_path":"%s","content":"x"}}' "$1" "$2" | sh "$P/scripts/guard"; }
 ok "a new note is allowed" "" "$(g Write "$P/notes/2027-01-05-1430-milk.md")"
 for t in "Write|$P/CLAUDE.md" "Write|$HQ/x.md" "Write|$P/notes/../CLAUDE.md" "Write|$P/notes/filed/x.md" "Write|$P/notes/x.sh" "Edit|$P/notes/a.md" "Write|" "Write|$P/notesx/a.md"; do has "guard refuses $t" '"deny"' "$(g "${t%%|*}" "${t#*|}")"; done

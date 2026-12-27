@@ -142,6 +142,8 @@ else
   fi
 fi
 cp "$T/scripts/now" "$T/scripts/now-hook" "$tmp/scripts/"; cp "$T/venues.md" "$tmp/"; cp "$kit/.gitignore" "$tmp/.gitignore"
+# Git for Windows rewrites line endings unless told not to, and sh can't run the result.
+printf '* text=auto eol=lf\n' > "$tmp/.gitattributes"
 chmod +x "$tmp"/scripts/* 2>/dev/null
 for k in $skills; do cp -R "$kit/skills/$k" "$tmp/.claude/skills/$k" || die "no skill $k in the kit"; done
 grep -v '^<!-- kind: ' "$kit/kinds/$KIND/$charter" | awk 'NF || seen { seen = 1; print }' > "$tmp/charter.raw" || die "no charter"
@@ -202,6 +204,10 @@ if [ "$KIND" != chief ] && [ "$PRIVATE" != yes ]; then
   printf '%s|%s|%s\n' "$NAME" "$KIND" "$HOME_DIR" >> "$CHIEF_HOME/agents.list"
 fi
 echo "made: $HOME_DIR"
+if [ -n "$win" ] && [ ! -f "/c/Program Files/Git/bin/bash.exe" ] && [ -z "${CLAUDE_CODE_GIT_BASH_PATH:-}" ]; then
+  echo "check: Claude Code may not find this copy of Git, and the helpers need it. If they fail, set the"
+  echo "  Windows user variable CLAUDE_CODE_GIT_BASH_PATH to $(cygpath -w "$(command -v bash)") and restart the app."
+fi
 [ -n "$OWN" ] && echo "made: $OWN"
 if [ "$PRIVATE" = yes ]; then
   echo "still to do: make the other agents refuse these folders. For each other agent's home:"

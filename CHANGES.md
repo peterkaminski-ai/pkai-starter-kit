@@ -2,7 +2,7 @@
 
 Written for an agent to read when it pulls a new release. Newest first. Each entry says what changed and why, so a house can decide what to take; nothing here installs itself.
 
-## 4.2.2 — unreleased
+## 4.2.2 — 2026-12-27
 
 **The directions match the Desktop app again.** It changed, and three things the kit told people were wrong. Released with `pkai-benchmark` 4.2.2.
 

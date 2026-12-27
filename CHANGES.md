@@ -13,6 +13,7 @@ Written for an agent to read when it pulls a new release. Newest first. Each ent
 - **The open list** (`open.md`, `scripts/open`): questions, to-dos and unfinished work, each with a date to come back, at most three raised a day (#46). Wrapping up now says where each piece of work landed (#13, in part).
 - **`rulings.md`** keeps when a boundary was widened and in what words, so the charter stays short.
 - **A high-volume chief of staff** (`setup/grow`), for a house with many sessions open: no session takes the desk unless asked, work has codenames and a queue, and git refuses commits to shared files without the desk. It can be undone.
+- **Any language.** An agent works in its person's language from the first word, and writes memory, logs and pages in it. Names and subjects can be in any script. Agents don't guess anyone's gender from a name. The kit's own documents are still in English.
 - **Agents live in `~/Agents/<Name>/`.** Existing houses stay where they are.
 - **`setup/new-agent`** makes a home in one step, which means far fewer permission prompts.
 - `personas/` is gone: the charter is `kinds/chief/charter.md`, assembled from `charter/` and `kinds/chief/parts/`, and the two voices are in `voices/`.

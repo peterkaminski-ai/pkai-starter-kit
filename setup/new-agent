@@ -16,6 +16,7 @@
 #   rule: one rule of the subject        expert; repeat the line for each rule
 #   private: yes                         expert; its own folders, hidden from the others
 #   agents_dir: /Users/dana/Agents       optional; default is Agents in the home folder
+#   language: 日本語                       optional; what the person speaks with this agent
 #
 # It never overwrites: if the home exists, it stops. It sends nothing and installs nothing.
 # Portable POSIX sh (macOS, Linux, Git Bash on Windows); no Python, Node or jq.
@@ -25,13 +26,14 @@ die() { echo "new-agent: $*" >&2; exit 2; }
 show=""; [ "${1:-}" = --show ] && { show=1; shift; }
 A=${1:-}; [ -f "$A" ] || die "give an answers file (see the top of this script)"
 get() { tr -d '\r' < "$A" | sed -n "s/^$1:[ 	]*//p" | head -n 1 | sed 's/[ 	]*$//'; }
-slug() { printf '%s' "$1" | tr 'A-Z' 'a-z' | tr -cs 'a-z0-9' '-' | sed 's/^-//; s/-$//'; }
+# A folder name from any words, in any script: only spaces and unsafe ASCII are replaced.
+slug() { printf '%s' "$1" | LC_ALL=C tr 'A-Z' 'a-z' | LC_ALL=C tr -s ' \t!-,./:-@[-`{-~' '-' | sed 's/^-//; s/-$//'; }
 win=""; case $(uname -s 2>/dev/null) in MINGW*|MSYS*|CYGWIN*) win=1 ;; esac
 path() { p=$1; case $p in "~"/*) p="$HOME/${p#"~"/}" ;; esac
   if [ -n "$win" ]; then cygpath -m "$p"; else printf '%s' "$p"; fi; }
 
 KIND=$(get kind); NAME=$(get name); PERSON=$(get person); HQ=$(path "$(get hq)"); CHIEF_HOME=$(get chief)
-WHAT_FOR=$(get what_for); SUBJECT=$(get subject); PRIVATE=$(get private)
+WHAT_FOR=$(get what_for); SUBJECT=$(get subject); PRIVATE=$(get private); LANGUAGE=$(get language)
 RULES=$(tr -d '\r' < "$A" | sed -n 's/^rule:[ 	]*/- /p')
 dir=$(get agents_dir); dir=$(path "${dir:-$HOME/Agents}")
 case $KIND in chief|reader|expert) ;; *) die "kind must be chief, reader or expert" ;; esac
@@ -91,11 +93,12 @@ fi
 # Every blank the kit uses must be one we fill. Checked on the kit's files, before the
 # person's own words go in, because those may hold anything.
 for b in $(cat "$kit/kinds/$KIND"/charter*.md "$kit"/kinds/reader/home/*.md "$kit"/kinds/reader/home/scripts/* "$kit"/kinds/reader/home/dot-claude/* | grep -o '{{[A-Z_]*}}' | sort -u); do
-  case $b in "{{HOME}}"|"{{NAME}}"|"{{PERSON}}"|"{{CHIEF}}"|"{{CHIEF_HOME}}"|"{{HQ_PATH}}"|"{{WHAT_FOR}}"|"{{SUBJECT}}"|"{{RULES}}"|"{{SHELF}}"|"{{RECORD}}"|"{{SOURCES}}") ;; *) die "the kit has a blank this script doesn't know: $b" ;; esac
+  case $b in "{{HOME}}"|"{{NAME}}"|"{{PERSON}}"|"{{CHIEF}}"|"{{CHIEF_HOME}}"|"{{HQ_PATH}}"|"{{WHAT_FOR}}"|"{{SUBJECT}}"|"{{RULES}}"|"{{SHELF}}"|"{{RECORD}}"|"{{SOURCES}}"|"{{LANGUAGE}}") ;; *) die "the kit has a blank this script doesn't know: $b" ;; esac
 done
 
 # Fill the blanks in one file. Values are data: nothing in them is read as a pattern.
-export NAME PERSON CHIEF CHIEF_HOME WHAT_FOR SUBJECT RULES SHELF RECORD SOURCES
+LANGUAGE=${LANGUAGE:-English}
+export LANGUAGE NAME PERSON CHIEF CHIEF_HOME WHAT_FOR SUBJECT RULES SHELF RECORD SOURCES
 HQ_PATH=$HQ; export HQ_PATH
 fill() { # FROM TO
   AGENT_HOME="$HOME_DIR" awk '

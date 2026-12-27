@@ -42,7 +42,7 @@ One question per message, over more than one sitting if that suits them. Don't a
 
 ## 3. Show the limits, and get a yes
 
-Write the answers to a file (`outbox/new-agent-<name>.txt`; the format is at the top of `setup/new-agent` in the kit's folder in the headquarters), then run:
+Write the answers to a file (`outbox/new-agent-<name>.txt`, with the same `language:` as yours unless they want another; the format is at the top of `setup/new-agent` in the kit's folder in the headquarters), then run:
 
 ```
 sh "<HQ>/pkai-starter-kit/setup/new-agent" --show "<answers file>"

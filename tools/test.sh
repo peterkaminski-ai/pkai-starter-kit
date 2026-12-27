@@ -57,6 +57,12 @@ printf '{"session_id":"s","prompt":"What\\u0027s \\"tea\\"?\\nSecond line, caf\3
 printf '{"last_assistant_message":"Oolong. C:\\\\x"}' | sh "$P/scripts/turn-log" reply; L=$(cat "$P"/turns/*.md)
 has "the log has the question" '"tea"?
 Second line, café' "$L"; has "and the reply" 'Oolong. C:\x' "$L"
+# --- other scripts and languages
+{ base; printf 'kind: expert\nname: さくら\nchief: %s\nsubject: 野菜づくり\nwhat_for: トマトを育てたい。\nlanguage: 日本語\nrule: 農薬はすすめない。\n' "$C"; } > "$W/ja"; na "$W/ja" >/dev/null
+has "a Japanese agent is made" "work in **日本語**" "$(cat "$AG/さくら/CLAUDE.md")"; ok "with its shelf" yes "$([ -f "$HQ/library/野菜づくり/README.md" ] && echo yes)"
+{ base; printf 'kind: expert\nname: Íñigo\nchief: %s\nsubject: salud\nprivate: yes\nwhat_for: Pregunta.\nlanguage: Español\n' "$C"; } > "$W/es"; na "$W/es" >/dev/null; ok "an accented private agent" yes "$(ls -d "$W/My Documents/"*igo-private >/dev/null 2>&1 && echo yes)"
+has "no language given means English" "work in **English**" "$(cat "$C/CLAUDE.md")"
+has "fencing works in any script" "さくら" "$(sh "$kit/setup/fence" "$C" "$AG/さくら" && grep さくら "$C/.claude/settings.json")"
 # --- the open list
 export PKAI_TODAY=2027-01-10; op() { sh "$C/scripts/open" "$@" 2>&1; }
 op add todo 2027-01-09 "call the plumber" >/dev/null; op add question 2027-01-08 "which oven?" >/dev/null; op add continue 2027-01-10 "index" >/dev/null; op add todo 2027-01-10 "fourth" >/dev/null; op add todo 2027-03-01 "later" >/dev/null

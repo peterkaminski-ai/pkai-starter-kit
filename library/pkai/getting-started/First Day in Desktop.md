@@ -42,7 +42,7 @@ The app can keep your computer awake while your agent works, which is useful for
 
 ## Permission prompts
 
-Your agent asks before it does certain things. Read each prompt before you click. If one doesn't make sense, say no and ask your agent to explain it; your agent can explain any prompt. If you'd rather approve each action yourself for a while, switch to Manual mode in the app's mode picker (or press Shift+Tab). [Permissions Questions](Permissions%20Questions.md) has the long version.
+Your agent asks before it does certain things. Read each prompt before you click. If one doesn't make sense, say no and ask your agent to explain it; your agent can explain any prompt. If you'd rather approve each action yourself for a while, switch to Manual mode: click the **+** beside the message box, then **Permission mode**. [Permissions Questions](Permissions%20Questions.md) has the long version.
 
 ## Notifications
 

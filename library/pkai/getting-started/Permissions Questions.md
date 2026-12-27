@@ -35,10 +35,10 @@ For commands, anything outbound (leaving your computer), or anything outside you
 
 ## A note on modes
 
-The Desktop app has a mode picker that changes how often your agent asks permission at all. There are four:
+The Desktop app has a **Permission mode** menu (click the **+** beside the message box) that changes how often your agent asks permission at all. There are four:
 
 - **Plan mode** — your agent lays out its intended steps before doing anything.
-- **Manual mode** — your agent asks before each action, and you approve it yourself. Choose it any time you want to see every step; you can switch to it in the mode picker, or by pressing Shift+Tab.
+- **Manual mode** — your agent asks before each action, and you approve it yourself. Choose it any time you want to see every step; you can switch to it in the same menu.
 - **Accept Edits** — edits go through without a prompt; commands and anything else still ask.
 - **Auto mode** — your agent proceeds without asking each time, with a safety layer checking its actions.
 

@@ -57,7 +57,7 @@ Run the same line without `--show`. It makes the home beside yours, adds it to `
 **Then for a private expert, fence it, with the person's hand on it.** This step changes the settings of every other agent here, **yours included**, so that they refuse the new folders. Claude Code's auto mode will probably refuse to let you do it, and it's right to: an agent shouldn't change what agents may do on its own. Don't try it and don't look for another way. Instead:
 
 1. Say what's about to change: "Each of us will refuse to open <name>'s folders."
-2. Ask them to switch to **Manual mode** (the mode picker, or Shift+Tab).
+2. Ask them to switch to **Manual mode** (in the Desktop app, the **+** beside the message box, then **Permission mode**; in some versions, a menu under the box).
 3. Run the `setup/fence` line that `new-agent` printed, once for each other agent. They read it and approve it.
 4. They switch back.
 

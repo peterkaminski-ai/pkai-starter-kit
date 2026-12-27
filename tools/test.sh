@@ -50,6 +50,8 @@ has "line endings stay put" "eol=lf" "$(cat "$C/.gitattributes")"
 g() { printf '{"session_id":"s","tool_name":"%s","tool_input":{"file_path":"%s","content":"x"}}' "$1" "$2" | sh "$P/scripts/guard"; }
 ok "a new note is allowed" "" "$(g Write "$P/notes/2027-01-05-1430-milk.md")"
 for t in "Write|$P/CLAUDE.md" "Write|$HQ/x.md" "Write|$P/notes/../CLAUDE.md" "Write|$P/notes/filed/x.md" "Write|$P/notes/x.sh" "Edit|$P/notes/a.md" "Write|" "Write|$P/notesx/a.md"; do has "guard refuses $t" '"deny"' "$(g "${t%%|*}" "${t#*|}")"; done
+for t in mcp__claude_ai_Gmail__send_message mcp__x__delete_event mcp__x__trash_file mcp__x__label_thread mcp__x__get_and_delete Agent SendMessage CronCreate Artifact; do has "guard refuses the tool $t" '"deny"' "$(g $t '')"; done
+for t in mcp__claude_ai_Gmail__search_threads mcp__x__list_events mcp__ccd_directory__request_directory; do ok "guard leaves $t to the app" "" "$(g $t '')"; done
 echo hi > "$P/notes/old.md"; has "a note is never changed" '"deny"' "$(g Write "$P/notes/old.md")"
 [ -n "$win" ] && ok "a Windows path to a new note is allowed" "" "$(g Write "$(cygpath -w "$P/notes/new.md" | sed 's/\\/\\\\/g')")"
 [ -n "$win" ] && has "a Windows path elsewhere is refused" '"deny"' "$(g Write "$(cygpath -w "$HQ/x.md" | sed 's/\\/\\\\/g')")"

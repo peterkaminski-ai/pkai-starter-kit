@@ -190,7 +190,16 @@ if [ "$KIND" = expert ]; then
   done
 fi
 house="$HQ/house.md"
-[ -f "$house" ] || fill "$kit/template/hq/house.md" "$house"
+addrow() { ROW=$1 W=$2 awk '
+  /^\| Agent \|/ { inlist = 1 }
+  inlist && !/^\|/ { print ENVIRON["ROW"]; inlist = 0 }
+  { print }
+  END { if (inlist) print ENVIRON["ROW"]; if (ENVIRON["W"] != "") print ENVIRON["W"] }' "$house" > "$house.tmp" && mv "$house.tmp" "$house"; }
+if [ ! -f "$house" ]; then
+  fill "$kit/template/hq/house.md" "$house"
+  # A house from an older kit has no such page, so its first agent isn't on it yet.
+  [ "$KIND" = chief ] || addrow "| $CHIEF | chief | keeps track of everything and gets it done | \`$CHIEF_HOME\` |" ""
+fi
 # A private expert's row says it exists and nothing about its subject.
 if [ "$PRIVATE" = yes ]; then row="| $NAME | expert, private | between $PERSON and $NAME; no other agent reads its folders | \`$HOME_DIR\` and \`$OWN\` |"; w=""
 else
@@ -198,14 +207,13 @@ else
   row="| $NAME | $KIND | $for_ | \`$HOME_DIR\` |"; w=""
   [ "$KIND" = expert ] && w="| \`library/$s/\` and \`projects/$s/\` | $NAME |"
 fi
-ROW=$row W=$w awk '
-  /^\| Agent \|/ { inlist = 1 }
-  inlist && !/^\|/ { print ENVIRON["ROW"]; inlist = 0 }
-  { print }
-  END { if (inlist) print ENVIRON["ROW"]; if (ENVIRON["W"] != "") print ENVIRON["W"] }' "$house" > "$house.tmp" && mv "$house.tmp" "$house"
+addrow "$row" "$w"
 if [ "$KIND" != chief ] && [ "$PRIVATE" != yes ]; then
   [ -f "$CHIEF_HOME/agents.list" ] || cp "$T/agents.list" "$CHIEF_HOME/agents.list"
   printf '%s|%s|%s\n' "$NAME" "$KIND" "$HOME_DIR" >> "$CHIEF_HOME/agents.list"
+  if ! grep -q agents.list "$CHIEF_HOME/scripts/desk" 2>/dev/null; then
+    echo "still to do: $CHIEF's home is from an older kit, so $NAME's notes won't be noticed yet. See MOVING-FROM-V4.md in the kit."
+  fi
 fi
 echo "made: $HOME_DIR"
 if [ -n "$win" ] && [ ! -f "/c/Program Files/Git/bin/bash.exe" ] && [ -z "${CLAUDE_CODE_GIT_BASH_PATH:-}" ]; then

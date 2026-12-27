@@ -8,6 +8,8 @@ license: MPL-2.0
 
 Every agent someone adds is one more to look after, and most ideas for one turn out to be something smaller. So the first job is to find the smallest thing that works, and the second is to make it well.
 
+If this house came from an older kit (no `agents.list` in your home), read `MOVING-FROM-V4.md` in the kit first, and do its steps with your person before you make anything.
+
 ## 1. Find the smallest thing that works
 
 Go down this list and stop at the first that fits. Say which one you'd pick and why, in a sentence or two.

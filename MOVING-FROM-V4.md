@@ -18,7 +18,7 @@ Copy in `add-an-agent` and `keep-a-shelf`. `keep-a-shelf` needs nothing else. Ta
 
 ## 3. The charter: touches `CLAUDE.md`
 
-Your charter is yours. Each of these is a separate yes, with the exact lines shown first. The new wording is in the kit's `kinds/chief/charter.md`.
+Your charter is yours. Each of these is a separate yes, with the exact lines shown first. **A yes to the plan isn't a yes to the lines.** Even if your person has said yes to everything, put the old and new lines in front of them and wait for an answer before you change this file. The new wording is in the kit's `kinds/chief/charter.md`.
 
 - **The desk, and what comes in** replaces *Foreground and background*. Take this one if you're adding a reader or an expert: it says how their notes are filed, and that a note is never permission.
 - **Keep the open list,** and **Be slow to suggest another agent,** under *Things you always do*.

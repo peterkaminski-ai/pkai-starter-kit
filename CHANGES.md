@@ -16,7 +16,7 @@ Written for an agent to read when it pulls a new release. Newest first. Each ent
 - **The open list** (`open.md`, `scripts/open`): questions, to-dos and unfinished work, each with a date to come back, at most three raised a day (#46). Wrapping up now says where each piece of work landed (#13, in part).
 - **`rulings.md`** keeps when a boundary was widened and in what words, so the charter stays short.
 - **A high-volume chief of staff** (`setup/grow`), for a house with many sessions open: no session takes the desk unless asked, work has codenames and a queue, and git refuses commits to shared files without the desk. It can be undone.
-- **For a house you already have,** `MOVING-FROM-V4.md` lists what to take, one piece at a time. It ends with a check: say *hi* in a new session, and what to do if your agent skips its start steps.
+- **For a house you already have,** `MOVING-FROM-V4.md` lists what to take, one piece at a time. It ends with a check: say *hi* in a new session, and what to check if your agent doesn't greet you as itself, starting with which folder the session is in.
 - **Any language.** An agent works in its person's language from the first word, and writes memory, logs and pages in it. Names and subjects can be in any script. Agents don't guess anyone's gender from a name. The kit's own documents are still in English.
 - **Sessions use the full 1M context window.** Claude Code now compacts at about 400K by default. Agents here end their own sessions and write down what matters, so their settings keep 1M. It can be changed in `.claude/settings.json`.
 - **Agents live in `~/Agents/<Name>/`.** Existing houses stay where they are.

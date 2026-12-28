@@ -15,7 +15,7 @@ Thanks for trying the v5 preview. A few words per line is plenty. **This page is
 
 ## How it went
 - **Did you get to your agent's first hello?** About how long did it take?
-- **Did it know its own name, and offer one next step?** Or did it ask what you wanted to work on?
+- **Did it know its own name, and offer one next step?** Or did it ask what you wanted to work on? If it asked, what does the line at the top say after "Started in"?
 - **If you already had a house:** what did you take, and what did you leave?
 - **If you added a reader or an expert:** what for, and did it work?
 

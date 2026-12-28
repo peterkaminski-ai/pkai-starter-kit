@@ -34,7 +34,11 @@ Now `add-an-agent` works as it does in a new house. It makes `house.md`, the pag
 
 Start a new session before you rely on any of this. Scripts, settings and the charter are read when a session starts.
 
-Then type *hi*, and nothing else. Your agent should greet you with one next step, drawn from your last session or the open list. **If it asks what you'd like to work on instead, it skipped its start steps.** One moved house saw that every time, and this fixed it there. In `scripts/desk`, find the line `say_context SessionStart "$text"` and put these two lines just above it:
+Then type *hi*, and nothing else. Your agent should greet you with one next step, drawn from your last session or the open list. If it asks what you'd like to work on instead, do these in order.
+
+**First, check the folder.** In the Desktop app, the line at the top of the session should say **Started in** and the name of your agent's own folder. If it names any other folder, such as your headquarters or `Agents`, your agent never saw the message: plain Claude Code answered. Start a new session, choose **Open a folder**, pick your agent's own folder, and type *hi* again. In our tests, this was the only thing that gave that answer.
+
+**Only if the folder is right and it still happens,** your agent skipped its start steps, and two lines in `scripts/desk` may help. One house that had moved from an older kit reported this and added them. Its later sessions went well, but we don't know yet that the lines were the reason. In `scripts/desk`, find the line `say_context SessionStart "$text"` and put these two lines just above it:
 
 ```sh
     case $(json_str source) in startup|clear) text="Start: before your first reply, even if the message is only 'hi', do the 'At start' steps in CLAUDE.md. Read memory/agent_name.md, memory/MEMORY.md, the newest log in sessions/, and outbox/waiting-on-others.md if it exists. If the message is only a greeting, greet them and offer one next step from what you read, in two sentences; don't ask what they want to work on. If it asks for something, do the reading, then answer that.${text:+
@@ -43,4 +47,4 @@ $text}" ;; esac
 
 It costs about ten seconds before a small first question is answered, so leave it out if your agent already says hello properly. If you replace `scripts/desk` later, put the lines back.
 
-We couldn't make this happen in a test house, so if yours does it, please tell us which model you use and whether you've changed the *At start* part of your charter.
+We haven't been able to make an agent do this in its own folder. If yours does, please tell us which folder the session started in (what the line at the top says), which model you use, and whether you've changed the *At start* part of your charter.
